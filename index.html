@@ -10,14 +10,15 @@
     
     <title>Ralph Aian Escote • Aspiring Web Developer</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500&amp;display=swap');
-        
         body { 
-            font-family: 'Inter', system_ui, sans-serif; 
+            font-family: 'Inter', system-ui, sans-serif;
             background-image: 
                 linear-gradient(rgba(15,15,15,0.97), rgba(15,15,15,0.97)),
                 url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27%3E%3Cfilter id=%27noise%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%27 height=%27100%27 filter=%27url(%23noise)%27 opacity=%270.06%27/%3E%3C/svg%27');
@@ -52,26 +53,13 @@
         .nav-link:hover::after { width: 100%; }
 
         .premium-card {
-            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transition: box-shadow 220ms ease, border-color 220ms ease;
             box-shadow: 0 10px 30px -15px rgb(0 0 0 / 0.3),
                         inset 0 0 0 1px rgba(212, 175, 55, 0.08);
         }
-        .premium-card:hover {
-            transform: translateY(-8px);
+        .premium-card:is(:hover, :focus-within) {
             box-shadow: 0 25px 50px -12px rgb(212 175 55 / 0.15),
                         inset 0 0 0 1px rgba(212, 175, 55, 0.2);
-        }
-
-        .skill-card {
-            transition: transform 0.5s cubic-bezier(0.23, 1.0, 0.32, 1), 
-                        box-shadow 0.5s cubic-bezier(0.23, 1.0, 0.32, 1);
-            box-shadow: 0 15px 35px -10px rgb(0 0 0 / 0.4),
-                        inset 0 0 0 1px rgba(212, 175, 55, 0.1);
-        }
-        .skill-card:hover {
-            transform: translateY(-15px) rotateX(8deg);
-            box-shadow: 0 30px 70px -15px rgb(212 175 55 / 0.3),
-                        inset 0 0 0 1px rgba(212, 175, 55, 0.25);
         }
 
         .section-divider {
@@ -81,46 +69,6 @@
             position: relative;
             overflow: hidden;
         }
-        .section-divider::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 40%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
-            animation: goldSweep 3s infinite;
-        }
-        @keyframes goldSweep {
-            0% { transform: translateX(-100%); }
-            50% { transform: translateX(260%); }
-            100% { transform: translateX(-100%); }
-        }
-
-        #preloader {
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0f0f0f;
-            transition: opacity 0.6s ease;
-        }
-
-        .loader {
-            width: 48px;
-            height: 48px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-top-color: #d4af37;
-            border-radius: 999px;
-            animation: loaderSpin 1s linear infinite;
-        }
-
-        @keyframes loaderSpin {
-            to { transform: rotate(360deg); }
-        }
-
         .typing-indicator {
             display: flex;
             align-items: center;
@@ -153,14 +101,14 @@
             transform: translateY(-2px);
         }
 
-        .fade-up {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: none; }
         }
-        .fade-up.show {
-            opacity: 1;
-            transform: translateY(0);
+
+        @media (prefers-reduced-motion: no-preference) {
+            .fade-up.show:not(:target):not(:focus-within) { animation: reveal 300ms ease-out; }
+            html { scroll-behavior: smooth; }
         }
 
         .skill-card {
@@ -213,95 +161,178 @@
             filter: brightness(0) invert(1);
         }
 
-        #back-to-top {
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(12px);
+        :root {
+            color-scheme: dark;
+            --gold: #d4af37;
+            --surface: #0f0f0f;
+            --nav-height: 4.75rem;
+            scroll-padding-top: var(--nav-height);
         }
 
-        #back-to-top.show {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
+        :is(a, button, input, textarea, video):focus-visible {
+            outline: 3px solid #ffe8a0 !important;
+            outline-offset: 4px;
+            box-shadow: 0 0 0 4px var(--surface);
         }
+        :is(a, button) { touch-action: manipulation; transition: color 180ms, background-color 180ms; }
+        :is(a, button):active { opacity: .85; }
+        :is(a, button, input, textarea, video) { scroll-margin-block: 1rem; }
+        :is(button, a:not(.sr-only)) { min-height: 44px; }
+        :is(#front-page, #navbar, #about, #contact, footer) a { display: inline-flex; align-items: center; }
+        #front-page { min-height: 100svh; }
+        #front-page h1 { font-size: clamp(2.5rem, min(13vw, 11vh), 5.75rem); }
+        #front-page p { text-wrap: balance; }
+        #front-page p:first-of-type { font-size: clamp(1.25rem, 6vw, 2.25rem); }
+        #front-page .animate-pulse { animation-iteration-count: 2; }
+        #front-page > div:first-child { opacity: .65; }
 
-        #chatbot-window {
+        #navbar {
+            background: var(--surface);
+            border-bottom: 1px solid rgb(212 175 55 / 18%);
+        }
+        #navbar > div > div { height: var(--nav-height); }
+        #navbar .brand { min-width: 0; }
+        #navbar .brand > span { text-overflow: ellipsis; overflow: hidden; }
+        #navbar .brand > div { flex-shrink: 0; }
+        #navbar .nav-link { justify-content: center; }
+        .nav-link[aria-current] { color: var(--gold); }
+        #nav-links a::after { bottom: 4px; }
+        #nav-links [aria-current]::after { width: 100%; }
+        #mobile-menu [aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+        .brand { white-space: nowrap; }
+        #main-portfolio main > section { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+        #main-portfolio main > section > .section-divider { margin-block: 0 2.5rem; }
+        #main-portfolio h2 { font-size: clamp(2.1rem, 5vw, 3.75rem); line-height: 1.1; text-wrap: balance; }
+        #skills .category-header { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+        #skills .skill-card { padding-inline: .5rem; justify-content: center; min-width: 0; overflow-wrap: anywhere; }
+        #experience .space-y-2, #education .text-sm { font-size: 1rem; line-height: 1.6; }
+        .primary-action, #modal-live-link { background: var(--gold); color: var(--surface); font-weight: 600; }
+        .primary-action:hover, #modal-live-link:hover { background: #f0d574; color: var(--surface); }
+        #filepop {
+            scroll-margin-top: 1.5rem;
+            border-color: rgb(212 175 55 / 34%);
+            background: linear-gradient(105deg, #111 60%, #1b1810);
+        }
+        #filepop-title { margin-bottom: .5rem; }
+        #filepop-preview { aspect-ratio: 8/5; height: auto; object-fit: contain; background: #000; }
+        #filepop-player :focus-visible { outline-offset: -5px; }
+        #filepop-play:focus-visible span:first-child { box-shadow: 0 0 0 3px #ffe8a0; }
+        #filepop .filepop-actions > * { border-radius: 999px; }
+        #filepop .filepop-actions button, #modal-github-link { border-color: #79766b; }
+        .project-card button::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+        }
+        .project-card:hover button { color: #fff; }
+        #contact a { overflow-wrap: anywhere; }
+        #contact .luxury-input, #chat-input { font-size: 1rem; min-width: 0; border-color: #8a7a45; }
+        #contact .space-y-4 > * + * { margin-top: .5rem; }
+        #contact .luxury-input:focus { border-color: var(--gold); }
+        #form-status { margin-top: .75rem; text-align: center; }
+        #char-count { color: #bfbfb8; }
+
+        body:has(dialog[open]) { overflow: hidden; }
+        dialog {
+            margin: auto;
+            color: inherit;
+            background: var(--surface);
             max-width: calc(100vw - 2rem);
+            max-height: calc(100dvh - 2rem);
+            overscroll-behavior: contain;
         }
-
-        body:has(#filepop:target) #navbar.nav-scrolled {
-            background-color: #0f0f0f;
+        dialog::backdrop { background: rgb(0 0 0 / 82%); }
+        #mobile-menu { width: 24rem; padding: 1rem 1rem 2rem; border: 1px solid #524321; border-radius: 1.5rem; }
+        #project-modal { width: 56rem; background: transparent; }
+        .modal { max-height: min(92dvh, 100dvh - 2rem); }
+        .modal-scroll { overscroll-behavior: contain; }
+        #chatbot-window { margin-right: max(1rem, (100vw - 76rem) / 2); }
+        #chatbot-window[open] { display: flex; flex-direction: column; }
+        #chatbot-close { min-width: 44px; }
+        #chatbot-window #chat-input { font-size: 1rem; min-width: 0; }
+        #chat-messages { min-height: 6rem; overflow-wrap: anywhere; }
+        #quick-replies button { flex: 1; padding-inline: .4rem; }
+        @media (min-width: 1024px) and (max-width: 1130px) {
+            #navbar .primary-action { display: none; }
         }
-
-        @media (max-width: 639px) and (max-height: 760px) {
-            /* The same stack is listed in Project Details on short screens. */
+        @media (min-width: 640px) and (max-width: 1023px) {
+            #skills .grid-cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .project-card { display: grid; grid-template-columns: 40% 1fr; align-items: center; overflow: hidden; }
+            .project-card img { height: 100%; border-radius: 0; }
+            #filepop { grid-template-columns: 1fr 1fr; }
+            #filepop > div:last-child { padding: 1.25rem; }
+            #filepop .filepop-tech { display: none; }
+            #filepop .filepop-actions > * { flex: 1 1 auto; padding-inline: .75rem; }
+        }
+        @media (max-width: 1023px) {
+            :root { --nav-height: 4.25rem; }
+            #main-portfolio main > section, #navbar > div, footer > div { padding-inline: clamp(1.25rem, 4.5vw, 2rem); }
+            #skills .skill-card { min-height: 8rem; padding-block: .875rem; }
+            #skills .skill-icon { margin-bottom: .5rem; }
+            #about > .grid { gap: 2rem; }
+            #about .lg\:col-span-5 { width: 95%; margin-inline: auto; }
+            #contact br { display: none; }
+            #navbar .brand > span { font-size: 1.1rem; }
+        }
+        @media (max-width: 639px) {
+            #main-portfolio main > section { padding-block: 2rem; }
+            #main-portfolio main > section > .section-divider { margin-bottom: 1.5rem; }
+            #main-portfolio h2 { font-size: clamp(1.875rem, 8.65vw, 2.375rem); }
+            #projects .grid { gap: 1.5rem; }
+            #projects #filepop { gap: 0; scroll-margin-top: 1rem; }
+            #filepop-title { font-size: 2rem; }
+            #filepop-summary { margin-top: .75rem; line-height: 1.5; }
+            .filepop-actions { margin-top: 1.25rem; gap: .625rem; }
+            #filepop .filepop-actions > * { flex: 1 1 auto; padding-inline: .625rem; }
+            #filepop .filepop-actions { gap: .5rem; }
+            #filepop .filepop-tech { gap: .375rem; }
+            #filepop .filepop-tech span { padding-inline: .375rem; }
+            #project-modal .modal > div { padding: 1rem; }
+            #modal-project-title { font-size: 1.25rem; line-height: 1.35; }
+            #chatbot-window { margin-inline: auto; }
+            #skills .skill-card > span { font-size: .875rem; }
+            #contact .gap-x-4 { gap: .625rem; }
+            footer > div { align-items: flex-start; }
+        }
+        @media (max-width: 374px) {
+            #navbar .brand > span { font-size: .875rem; }
+            #navbar .brand { gap: .5rem; }
+            #filepop > div:last-child { padding: 1rem; }
+            #filepop .filepop-actions > * { width: 100%; }
             #filepop .filepop-tech { display: none; }
         }
-
-        @media (max-width: 640px) {
-            html,
-            body {
-                overflow-x: hidden;
-            }
-
-            .heading-serif.text-6xl {
-                font-size: 2.25rem !important;
-                line-height: 1.1 !important;
-            }
-
-            .heading-serif.text-7xl {
-                font-size: 3.25rem !important;
-                line-height: 1.04 !important;
-            }
-
-            #chatbot-window {
-                right: 1rem;
-                bottom: 5.5rem;
-                width: calc(100vw - 2rem);
-                max-height: calc(100dvh - 7rem);
-            }
-
-            #chat-messages {
-                height: clamp(10rem, calc(100dvh - 20rem), 20rem);
-            }
-
-            #back-to-top {
-                right: 5rem;
-            }
+        @media (max-width: 639px) and (max-height: 760px) {
+            #filepop .filepop-tech { display: none; }
+            #front-page { padding-block: 2rem; }
+            #front-page .mb-8, #front-page .mb-10 { margin-bottom: 1.25rem; }
+            #view-projects { margin-top: 1.25rem; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
-                animation-duration: 1ms !important;
+                animation: none !important;
                 scroll-behavior: auto !important;
-                transition-duration: 1ms !important;
+                transition: none !important;
             }
+            .skill-card:hover, .skill-card:hover .skill-icon, .glow-btn:hover { transform: none; }
         }
     </style>
 </head>
-<body class="luxury-bg text-[#f5f5f0] overflow-x-hidden">
+<body class="luxury-bg text-[#f5f5f0]">
 
     <!-- Skip to main content -->
-    <a href="#main-portfolio" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:bg-[#d4af37] focus:text-[#0f0f0f] focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium">
+    <a href="#about" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-[#d4af37] focus:text-[#0f0f0f] focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium">
         Skip to main content
     </a>
 
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="text-center">
-            <div class="loader mx-auto mb-6"></div>
-            <div class="text-[#d4af37] text-sm tracking-[3px]">LOADING PORTFOLIO</div>
-        </div>
-    </div>
-
     <!-- FRONT PAGE -->
-    <div id="front-page" class="min-h-screen flex items-center justify-center relative">
+    <header id="front-page" class="min-h-screen py-12 flex items-center justify-center relative">
         <div class="absolute inset-0 bg-[radial-gradient(#1a1a1a_0.8px,transparent_1px)] bg-[length:4px_4px]"></div>
         
         <div class="relative z-10 text-center px-6 max-w-4xl">
             <div class="inline-flex items-center gap-x-2 px-5 py-1.5 rounded-full border border-[#d4af37]/30 mb-8">
                 <div class="w-2 h-2 bg-[#d4af37] rounded-full animate-pulse"></div>
-                <span class="text-xs tracking-[2.5px] font-medium text-[#d4af37]/80">ASPIRING WEB DEVELOPER • CAVITE, PH</span>
+                <span class="text-xs tracking-[2.5px] font-medium text-[#d4af37]/80">CAVITE, PHILIPPINES</span>
             </div>
             
             <h1 class="text-7xl md:text-[92px] leading-[1.02] tracking-tighter heading-serif mb-4">
@@ -311,41 +342,40 @@
             <p class="text-3xl md:text-4xl text-[#d4af37] font-light tracking-tight mb-8">Aspiring Web Developer</p>
             
             <p class="max-w-lg mx-auto text-lg text-[#f5f5f0]/70 mb-10 refined-text">
-                Passionate about crafting elegant, functional, and user-centered digital experiences.
+                I build web apps for everyday tasks, from editing files in your browser to scheduling water deliveries.
             </p>
             
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <button id="enter-portfolio-btn" type="button" class="group glow-btn inline-flex items-center justify-center gap-x-3 px-10 py-4 rounded-full bg-[#d4af37] text-[#0f0f0f] font-semibold text-sm tracking-wider hover:bg-white transition-all duration-300">
+                <a id="enter-portfolio-btn" href="#about" class="group glow-btn inline-flex items-center justify-center gap-x-3 px-10 py-4 rounded-full bg-[#d4af37] text-[#0f0f0f] font-semibold text-sm tracking-wider hover:bg-white transition-all duration-300">
                     <span>ENTER PORTFOLIO</span>
-                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
-                </button>
+                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition" aria-hidden="true"></i>
+                </a>
                 
                 <a href="newresume.pdf" download="Ralph_Aian_Escote_Resume.pdf"
                    class="glow-btn inline-flex items-center justify-center gap-x-3 px-8 py-4 rounded-full border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f] text-sm tracking-wider transition-all">
-                    <i class="fas fa-download"></i>
+                    <i class="fas fa-download" aria-hidden="true"></i>
                     <span>DOWNLOAD RESUME</span>
                 </a>
             </div>
             
-            <div class="mt-16 text-xs tracking-[2px] text-[#f5f5f0]/50">SCROLL TO BEGIN YOUR JOURNEY</div>
+            <a id="view-projects" href="#projects" class="mt-8 inline-flex items-center gap-3 text-sm text-[#d4af37] hover:text-white">
+                View featured projects <i class="fas fa-arrow-down text-xs" aria-hidden="true"></i>
+            </a>
         </div>
-    </div>
+    </header>
 
-    <!-- MAIN PORTFOLIO -->
-    <div id="main-portfolio" class="hidden">
-        
-        <!-- NAVBAR -->
-        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div id="main-portfolio">
+        <nav id="navbar" aria-label="Main navigation" class="sticky top-0 z-50">
             <div class="max-w-7xl mx-auto px-8">
                 <div class="flex items-center justify-between h-20">
-                    <div class="flex items-center gap-x-3">
-                        <div class="w-9 h-9 rounded-full border border-[#d4af37] flex items-center justify-center">
-                            <span class="text-[#d4af37] text-xl font-bold tracking-tighter">RAE</span>
+                    <a href="#front-page" title="Back to top" class="brand flex items-center gap-x-3">
+                        <div aria-hidden="true" class="w-11 h-11 rounded-full border border-[#d4af37] flex items-center justify-center">
+                            <span class="text-[#d4af37] text-sm font-bold tracking-tight">RAE</span>
                         </div>
                         <span class="font-semibold text-xl tracking-tight">Ralph Aian Escote</span>
-                    </div>
+                    </a>
                     
-                    <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+                    <div id="nav-links" class="hidden lg:flex items-center gap-x-5 xl:gap-x-8 text-sm font-medium">
                         <a href="#about" class="nav-link">About</a>
                         <a href="#skills" class="nav-link">Skills</a>
                         <a href="#experience" class="nav-link">Experience</a>
@@ -354,25 +384,38 @@
                         <a href="#contact" class="nav-link">Contact</a>
                     </div>
                     
-                    <div class="hidden md:flex items-center gap-x-4">
+                    <div class="hidden lg:flex items-center gap-x-3">
                         <a href="newresume.pdf" download="Ralph_Aian_Escote_Resume.pdf"
                            class="px-5 py-2 text-xs font-semibold tracking-[1px] border border-[#d4af37] rounded-full hover:bg-[#d4af37] hover:text-[#0f0f0f] transition-all flex items-center gap-x-2 glow-btn">
-                            <i class="fas fa-download text-xs"></i>
+                            <i class="fas fa-download text-xs" aria-hidden="true"></i>
                             <span>RESUME</span>
                         </a>
                         
-                        <a href="#contact" class="px-6 py-2.5 text-xs font-semibold tracking-[1px] elegant-btn rounded-full text-[#d4af37] hover:text-[#0f0f0f]">
+                        <a href="#contact" class="primary-action px-5 text-xs font-semibold tracking-[1px] rounded-full">
                             LET'S TALK
                         </a>
                     </div>
                     
-                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center text-[#d4af37]">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button id="chatbot-button" type="button" aria-label="Open Ralph's AI assistant" aria-expanded="false" aria-controls="chatbot-window"
+                                class="w-11 h-11 bg-[#d4af37] text-[#0f0f0f] rounded-full grid place-items-center hover:bg-white transition">
+                            <i class="fas fa-robot text-lg" aria-hidden="true"></i>
+                        </button>
+                        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"
+                                class="lg:hidden w-11 h-11 flex items-center justify-center text-[#d4af37]">
+                            <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
+            <dialog id="mobile-menu" aria-label="Portfolio navigation">
+                <button id="mobile-menu-close" type="button" class="w-11 h-11 ml-auto block text-2xl text-[#d4af37]" aria-label="Close menu">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+                <div class="flex flex-col text-xl text-center gap-2"></div>
+            </dialog>
         </nav>
-        
+        <main>
         <!-- ABOUT -->
         <section id="about" class="max-w-7xl mx-auto px-8 pt-24 pb-20 fade-up">
             <div class="section-divider my-8"></div>
@@ -383,7 +426,7 @@
                         <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER I</span>
                         <h2 class="mt-3 text-6xl heading-serif tracking-tight">Building elegant<br>digital experiences</h2>
                         
-                        <div class="mt-8 text-[#f5f5f0]/80 refined-text text-[15px] leading-relaxed space-y-6">
+                        <div class="mt-8 text-[#f5f5f0]/80 refined-text text-base leading-relaxed space-y-6">
                             <p>I'm an aspiring web developer with a growing passion for creating clean, functional, and visually refined digital products. I enjoy blending frontend aesthetics with solid backend logic to deliver seamless user experiences.</p>
                             
                             <p>With hands-on experience in PHP, MySQL, JavaScript, and modern web technologies, I'm continuously expanding my skill set while working on real-world projects that solve meaningful problems.</p>
@@ -391,11 +434,11 @@
                         
                         <div class="mt-10 flex flex-wrap gap-4">
                             <div class="flex items-center gap-x-3 text-sm">
-                                <i class="fas fa-map-marker-alt text-[#d4af37]"></i>
+                                <i class="fas fa-map-marker-alt text-[#d4af37]" aria-hidden="true"></i>
                                 <span>Noveleta, Cavite, Philippines</span>
                             </div>
                             <div class="flex items-center gap-x-3 text-sm">
-                                <i class="fas fa-envelope text-[#d4af37]"></i>
+                                <i class="fas fa-envelope text-[#d4af37]" aria-hidden="true"></i>
                                 <a href="mailto:hiimralphhh@gmail.com" class="hover:text-[#d4af37]">hiimralphhh@gmail.com</a>
                             </div>
                         </div>
@@ -405,7 +448,7 @@
                 <div class="lg:col-span-5">
                     <div class="relative">
                         <div class="aspect-[4/3.2] rounded-3xl overflow-hidden luxury-shadow border border-[#d4af37]/10">
-                            <img src="https://picsum.photos/id/1005/800/640" alt="Ralph Aian Escote" class="w-full h-full object-cover grayscale-[0.15]">
+                            <img src="https://picsum.photos/id/1005/800/640" alt="" width="800" height="640" loading="lazy" class="w-full h-full object-cover grayscale-[0.15]">
                         </div>
                         <div class="absolute -inset-3 border border-[#d4af37]/40 rounded-[2.25rem] pointer-events-none"></div>
                     </div>
@@ -429,7 +472,7 @@
                 <div>
                     <div class="flex items-center gap-x-3 mb-8">
                         <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-desktop text-2xl"></i>
+                            <i class="fas fa-desktop text-2xl" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-3xl font-semibold category-header">Frontend</h3>
                     </div>
@@ -483,7 +526,7 @@
                 <div>
                     <div class="flex items-center gap-x-3 mb-8">
                         <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-server text-2xl"></i>
+                            <i class="fas fa-server text-2xl" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-3xl font-semibold category-header">Backend</h3>
                     </div>
@@ -523,7 +566,7 @@
                 <div>
                     <div class="flex items-center gap-x-3 mb-8">
                         <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-tools text-2xl"></i>
+                            <i class="fas fa-tools text-2xl" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-3xl font-semibold category-header">Database &amp; Tools</h3>
                     </div>
@@ -571,7 +614,7 @@
             <div class="mt-16">
                 <div class="flex items-center gap-x-3 mb-8">
                     <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                        <i class="fas fa-robot text-2xl"></i>
+                        <i class="fas fa-robot text-2xl" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-3xl font-semibold category-header">AI &amp; Productivity</h3>
                 </div>
@@ -680,81 +723,20 @@
         </section>
         
         <!-- PROJECTS -->
-        <section id="projects" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
-            <div class="section-divider my-8"></div>
+        <section id="projects" aria-labelledby="projects-title" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
             
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-8">
                 <div>
                     <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER IV</span>
-                    <h2 class="text-6xl heading-serif tracking-tight mt-2">Featured Projects</h2>
+                    <h2 id="projects-title" class="text-6xl heading-serif tracking-tight mt-2">Featured Projects</h2>
                 </div>
-                <p class="mt-4 md:mt-0 max-w-xs text-[#f5f5f0]/70 text-sm">Real-world applications built with clean code and thoughtful architecture.</p>
+                <p class="hidden lg:block text-[#f5f5f0]/70 text-sm">Personal tools, team projects and client work.</p>
             </div>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 
-                <!-- Project 1 -->
-                <div data-project-index="0" role="button" tabindex="0" class="portfolio-item group cursor-pointer">
-                    <div class="premium-card bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
-                        <div class="relative">
-                            <img src="https://picsum.photos/id/1015/600/420" alt="Little Steps" class="w-full h-auto">
-                            <div class="absolute top-4 right-4 px-3 py-1 bg-black/70 text-xs rounded-full">2025</div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-semibold text-2xl">Little Steps</h3>
-                                    <p class="text-sm text-[#f5f5f0]/60">Child Growth Tracking System</p>
-                                </div>
-                                <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Team Lead</span>
-                            </div>
-                            <div class="mt-4 text-sm text-[#f5f5f0]/70">Full-stack web application for tracking child growth with PHP, MySQL, HTML, CSS &amp; JavaScript.</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div data-project-index="1" role="button" tabindex="0" class="portfolio-item group cursor-pointer">
-                    <div class="premium-card bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
-                        <div class="relative">
-                            <img src="https://picsum.photos/id/106/600/420" alt="Visitor's Log" class="w-full h-auto">
-                            <div class="absolute top-4 right-4 px-3 py-1 bg-black/70 text-xs rounded-full">2025</div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-semibold text-2xl">Visitor's Log Walk-in System</h3>
-                                    <p class="text-sm text-[#f5f5f0]/60">Web-based Logbook System</p>
-                                </div>
-                                <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Backend</span>
-                            </div>
-                            <div class="mt-4 text-sm text-[#f5f5f0]/70">Backend-focused logbook system using PHP and MySQL with secure data validation and CRUD operations.</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 3: De Chavez Waterhaus -->
-                <div data-project-index="2" role="button" tabindex="0" class="portfolio-item group cursor-pointer">
-                    <div class="premium-card bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
-                        <div class="relative">
-                            <img src="images/dechavez.png" alt="De Chavez Waterhaus" class="w-full h-auto">
-                            <div class="absolute top-4 right-4 px-3 py-1 bg-black/70 text-xs rounded-full">2025</div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <h3 class="font-semibold text-2xl">De Chavez Waterhaus</h3>
-                                    <p class="text-sm text-[#f5f5f0]/60">Water Delivery Management Platform</p>
-                                </div>
-                                <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Client Project</span>
-                            </div>
-                            <div class="mt-4 text-sm text-[#f5f5f0]/70">A complete web-based water delivery management platform built for a real client. Features customer ordering, recurring deliveries, GCash payments, real-time tracking, employee management, and admin reporting.</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4: Filepop -->
-                <article id="filepop" aria-labelledby="filepop-title" class="portfolio-item premium-card scroll-my-24 lg:col-span-3 grid lg:grid-cols-2 items-center bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
+                <!-- Filepop -->
+                <article id="filepop" aria-labelledby="filepop-title" class="portfolio-item premium-card lg:col-span-3 grid lg:grid-cols-2 items-center bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
                     <div id="filepop-media" class="aspect-[8/5] bg-black">
                         <div id="filepop-player" class="relative">
                             <video id="filepop-preview" class="block w-full" width="1440" height="900"
@@ -764,39 +746,87 @@
                                    src="https://filepop-wheat.vercel.app/preview/filepop-tour.mp4">
                                 <a href="https://filepop-wheat.vercel.app/#demo">Watch the Filepop preview</a>
                             </video>
-                            <button id="filepop-play" type="button" hidden aria-label="Watch Filepop preview, 22 seconds"
+                            <button id="filepop-play" type="button" hidden
                                     class="absolute inset-0 w-full bg-gradient-to-t from-black/55 via-transparent to-transparent">
-                                <span class="absolute bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-3 whitespace-nowrap px-5 py-3 rounded-full bg-[#0f0f0f]/95 border border-[#d4af37]/50 text-sm font-medium">
+                                <span class="absolute bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 whitespace-nowrap px-4 py-3 rounded-full bg-[#0f0f0f]/95 border border-[#d4af37]/50 text-sm font-medium">
                                     <i class="fas fa-play text-[#d4af37] text-xs" aria-hidden="true"></i>
-                                    Watch preview <span class="text-xs text-[#f5f5f0]/70">0:22</span>
+                                    Watch Filepop preview <span class="text-xs text-[#f5f5f0]/70">0:22</span>
                                 </span>
                             </button>
                             <a id="filepop-fallback" hidden href="https://filepop-wheat.vercel.app/#demo" target="_blank" rel="noopener noreferrer"
                                class="absolute inset-x-0 bottom-0 bg-black/90 text-[#d4af37] py-4 text-center">Watch preview on Filepop ↗</a>
                         </div>
                     </div>
-                    <div class="p-5 sm:p-6 lg:p-10">
+                    <div class="p-5 sm:p-6 xl:p-10">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <h3 id="filepop-title" class="font-semibold text-2xl">Filepop</h3>
-                                <p class="text-sm text-[#f5f5f0]/60">Browser-based file toolkit</p>
+                                <h3 id="filepop-title" class="heading-serif text-4xl lg:text-5xl">Filepop</h3>
+                                <p class="text-sm text-[#f5f5f0]/60">Audio, video, PDF and image tools</p>
                             </div>
                             <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">2026</span>
                         </div>
-                        <p id="filepop-summary" class="mt-4 text-sm text-[#f5f5f0]/70">Trim a video, extract an MP3, merge PDFs or resize an image. All 16 tools run in the browser, so local files stay on your device.</p>
+                        <p id="filepop-summary" class="mt-4 leading-relaxed text-[#f5f5f0]/80">Trim a video, extract an MP3 or merge PDFs. All 16 tools run in your browser, keeping files on your device.</p>
                         <div class="filepop-tech mt-5 flex flex-wrap gap-2">
                             <span class="px-4 py-1 text-xs bg-white/5 rounded-full">React</span>
                             <span class="px-4 py-1 text-xs bg-white/5 rounded-full">TypeScript</span>
                             <span class="px-4 py-1 text-xs bg-white/5 rounded-full">FFmpeg.wasm</span>
                             <span class="px-4 py-1 text-xs bg-white/5 rounded-full">PDF.js</span>
                         </div>
-                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                            <a href="https://filepop-wheat.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f]">
+                        <div class="filepop-actions mt-6 flex flex-wrap gap-3">
+                            <a href="https://filepop-wheat.vercel.app/" target="_blank" rel="noopener noreferrer" class="primary-action inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f]">
                                 <span>View Live Demo</span>
                                 <i class="fas fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
                             </a>
-                            <button type="button" data-project-index="3" aria-controls="project-modal" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-white/20 hover:bg-white/5">Project Details</button>
+                            <button type="button" data-project-index="3" aria-haspopup="dialog" aria-controls="project-modal" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-white/20 hover:bg-white/5">Project Details</button>
                         </div>
+                    </div>
+                </article>
+
+                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
+                    <img src="https://picsum.photos/id/1015/600/420" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
+                    <div class="flex flex-col flex-1 p-6">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Team Lead</span>
+                            <span class="text-[#f5f5f0]/70">2025</span>
+                        </div>
+                        <h3 class="font-semibold text-xl">Little Steps</h3>
+                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">I led the team that built this child growth tracker with PHP, MySQL and JavaScript.</p>
+                        <button type="button" data-project-index="0" aria-controls="project-modal" aria-haspopup="dialog"
+                                aria-label="Project Details for Little Steps" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
+                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
+                    <img src="https://picsum.photos/id/106/600/420" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
+                    <div class="flex flex-col flex-1 p-6">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Backend</span>
+                            <span class="text-[#f5f5f0]/70">2025</span>
+                        </div>
+                        <h3 class="font-semibold text-xl">Visitor's Log Walk-in System</h3>
+                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">I built the PHP and MySQL backend for the visitor log at Casa Hacienda de Tejeros.</p>
+                        <button type="button" data-project-index="1" aria-controls="project-modal" aria-haspopup="dialog"
+                                aria-label="Project Details for Visitor's Log Walk-in System" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
+                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
+                    <img src="images/dechavez.png" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
+                    <div class="flex flex-col flex-1 p-6">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Client Project</span>
+                            <span class="text-[#f5f5f0]/70">2025</span>
+                        </div>
+                        <h3 class="font-semibold text-xl">De Chavez Waterhaus</h3>
+                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">Customers can schedule water deliveries, pay with GCash and track their orders in real time.</p>
+                        <button type="button" data-project-index="2" aria-controls="project-modal" aria-haspopup="dialog"
+                                aria-label="Project Details for De Chavez Waterhaus" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
+                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </article>
             </div>
@@ -845,7 +875,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 items-center">
                 <div>
                     <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER VI</span>
-                    <h2 class="mt-3 text-6xl heading-serif tracking-tight">Let's create something<br>meaningful together.</h2>
+                    <h2 class="mt-3 text-6xl heading-serif tracking-tight">Let's create something <br>meaningful together.</h2>
                     
                     <div class="mt-8 max-w-sm text-[#f5f5f0]/70 refined-text">
                         I'm currently open to web development opportunities, internships, and collaborations. Feel free to reach out.
@@ -853,19 +883,19 @@
                     
                     <div class="mt-10 space-y-4 text-sm">
                         <div class="flex items-center gap-x-4">
-                            <i class="fas fa-envelope text-[#d4af37]"></i>
+                            <i class="fas fa-envelope text-[#d4af37]" aria-hidden="true"></i>
                             <a href="mailto:hiimralphhh@gmail.com" class="hover:text-[#d4af37]">hiimralphhh@gmail.com</a>
                         </div>
                         <div class="flex items-center gap-x-4">
-                            <i class="fas fa-phone text-[#d4af37]"></i>
+                            <i class="fas fa-phone text-[#d4af37]" aria-hidden="true"></i>
                             <a href="tel:+639941087550" class="hover:text-[#d4af37]">+63 994 108 7550</a>
                         </div>
                         <div class="flex items-center gap-x-4">
-                            <i class="fab fa-linkedin text-[#d4af37]"></i>
+                            <i class="fab fa-linkedin text-[#d4af37]" aria-hidden="true"></i>
                             <a href="https://linkedin.com/in/escote-ralph-aian-b-156b76327" target="_blank" class="hover:text-[#d4af37]">linkedin.com/in/escote-ralph-aian</a>
                         </div>
                         <div class="flex items-center gap-x-4">
-                            <i class="fab fa-github text-[#d4af37]"></i>
+                            <i class="fab fa-github text-[#d4af37]" aria-hidden="true"></i>
                             <a href="https://github.com/301Ralph" target="_blank" class="hover:text-[#d4af37]">github.com/301Ralph</a>
                         </div>
                     </div>
@@ -886,47 +916,39 @@
                         
                         <div>
                             <label class="block text-xs tracking-widest mb-2 text-[#f5f5f0]/60" for="message">MESSAGE</label>
-                            <textarea id="message" name="message" required maxlength="500" rows="5" class="luxury-input w-full bg-transparent border-b border-[#d4af37]/30 py-3 text-sm placeholder:text-[#f5f5f0]/40 focus:outline-none focus:border-[#d4af37]"></textarea>
+                            <textarea id="message" name="message" aria-describedby="char-count" required maxlength="500" rows="5" class="luxury-input w-full bg-transparent border-b border-[#d4af37]/30 py-3 text-sm placeholder:text-[#f5f5f0]/40 focus:outline-none focus:border-[#d4af37]"></textarea>
                             <div class="flex justify-end mt-1">
                                 <span id="char-count" class="text-xs text-[#f5f5f0]/50">0 / 500</span>
                             </div>
                         </div>
                         
-                        <button type="submit" class="mt-4 w-full elegant-btn py-4 rounded-2xl text-sm font-semibold tracking-[1px] text-[#d4af37] hover:text-[#0f0f0f] glow-btn">
-                            SEND MESSAGE
+                        <button type="submit" class="primary-action w-full py-4 rounded-2xl text-sm font-semibold tracking-[1px]">
+                            OPEN EMAIL DRAFT
                         </button>
+                        <p role="status" id="form-status" class="text-sm text-[#f5f5f0]/75">Review and send the draft in your email app.</p>
                     </form>
                 </div>
             </div>
         </section>
         
+        </main>
+
         <!-- FOOTER -->
         <footer class="border-t border-[#d4af37]/10 py-10">
-            <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between text-xs text-[#f5f5f0]/50">
+            <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row md:items-center justify-between text-sm text-[#f5f5f0]/70">
                 <div>© 2026 Ralph Aian Escote. All rights reserved.</div>
-                <div class="mt-4 md:mt-0">Crafted with passion in the Philippines</div>
+                <a href="#front-page" id="back-to-top" class="mt-4 md:mt-0 text-sm text-[#d4af37] hover:text-white">Back to top <i class="fas fa-arrow-up ml-2" aria-hidden="true"></i></a>
             </div>
         </footer>
         
     </div>
     
-    <!-- BACK TO TOP -->
-    <button id="back-to-top" type="button"
-            class="fixed bottom-8 right-24 w-12 h-12 bg-[#d4af37] text-[#0f0f0f] rounded-full flex items-center justify-center shadow-xl z-[80] hover:bg-white transition-all">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-    
     <!-- CHATBOT -->
-    <button id="chatbot-button" type="button" aria-label="Open Ralph's AI assistant" aria-expanded="false" aria-controls="chatbot-window" class="fixed bottom-8 right-8 w-14 h-14 bg-[#d4af37] text-[#0f0f0f] rounded-full flex items-center justify-center cursor-pointer shadow-xl z-[90] hover:scale-110 transition-all border-0">
-        <i class="fas fa-robot text-2xl"></i>
-    </button>
-    
-    <div id="chatbot-window" class="hidden fixed bottom-24 right-8 w-80 md:w-96 bg-[#111111] rounded-3xl border border-[#d4af37]/20 shadow-2xl z-[100] overflow-hidden">
-        
+    <dialog id="chatbot-window" aria-label="Ralph's assistant" class="w-96 bg-[#111111] rounded-3xl border border-[#d4af37]/20 shadow-2xl">
         <div class="bg-[#0f0f0f] px-5 py-4 flex items-center justify-between border-b border-[#d4af37]/10">
             <div class="flex items-center gap-x-3">
                 <div class="w-9 h-9 rounded-full bg-[#d4af37] flex-shrink-0 flex items-center justify-center">
-                    <i class="fas fa-robot text-[#0f0f0f]"></i>
+                    <i class="fas fa-robot text-[#0f0f0f]" aria-hidden="true"></i>
                 </div>
                 <div>
                     <div class="font-semibold">Ralph's Assistant</div>
@@ -934,11 +956,11 @@
                 </div>
             </div>
             <button id="chatbot-close" type="button" class="text-[#d4af37] hover:text-white transition border-0 bg-transparent" aria-label="Close Ralph's AI assistant">
-                <i class="fas fa-times text-xl"></i>
+                <i class="fas fa-times text-xl" aria-hidden="true"></i>
             </button>
         </div>
         
-        <div id="chat-messages" class="h-80 overflow-y-auto p-5 space-y-4 bg-[#0f0f0f]"></div>
+        <div id="chat-messages" role="log" aria-label="Chat messages" class="h-80 overflow-y-auto p-5 space-y-4 bg-[#0f0f0f]"></div>
         
         <div class="px-5 pt-3 pb-2 border-t border-[#d4af37]/10 bg-[#111111]">
             <div class="flex flex-wrap gap-2" id="quick-replies"></div>
@@ -946,26 +968,25 @@
         
         <div class="p-4 border-t border-[#d4af37]/10 bg-[#111111]">
             <div class="flex gap-x-2">
-                <input id="chat-input" type="text" placeholder="Ask anything about Ralph..." 
+                <input id="chat-input" aria-label="Ask Ralph’s assistant" type="text" placeholder="Ask anything about Ralph..."
                        class="flex-1 bg-[#0f0f0f] border border-[#d4af37]/30 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#d4af37]" 
                        autocomplete="off">
-                <button id="chat-send" type="button" class="w-10 h-10 bg-[#d4af37] text-[#0f0f0f] rounded-full flex items-center justify-center hover:bg-white transition border-0" aria-label="Send chat message">
-                    <i class="fas fa-paper-plane"></i>
+                <button id="chat-send" type="button" class="w-11 h-11 shrink-0 bg-[#d4af37] text-[#0f0f0f] rounded-full flex items-center justify-center hover:bg-white transition border-0" aria-label="Send chat message">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
         
-    </div>
-    
+    </dialog>
+
     <!-- PROJECT MODAL -->
-    <div id="project-modal" class="hidden fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4">
-        
+    <dialog id="project-modal" aria-labelledby="modal-project-title">
         <div class="modal relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0f0f0f] rounded-3xl border border-[#d4af37]/20 luxury-shadow overflow-hidden">
             
             <div class="flex items-center justify-between px-8 py-5 border-b border-[#d4af37]/10 flex-shrink-0 bg-[#0f0f0f]">
                 <div id="modal-project-title" class="font-semibold text-2xl pr-4"></div>
-                <button id="modal-close" type="button" class="w-10 h-10 flex items-center justify-center text-[#d4af37] hover:bg-white/5 rounded-full transition border-0 bg-transparent" aria-label="Close project details">
-                    <i class="fas fa-times text-2xl"></i>
+                <button id="modal-close" type="button" class="shrink-0 w-11 h-11 flex items-center justify-center text-[#d4af37] hover:bg-white/5 rounded-full transition border-0 bg-transparent" aria-label="Close project details">
+                    <i class="fas fa-times text-2xl" aria-hidden="true"></i>
                 </button>
             </div>
             
@@ -1005,8 +1026,8 @@
                 </div>
             </div>
         </div>
-    </div>
-    
+    </dialog>
+
     <script>
         // ==================== AI ASSISTANT CONFIGURATION ====================
 
@@ -1050,137 +1071,60 @@ IMPORTANT FORMATTING:
             { label: "Projects", text: "What projects has Ralph worked on?" }
         ];
 
-        function initializeTailwind() {
-            tailwind.config = { theme: { extend: {} } };
-        }
-        
-        function initPreloader() {
-            const preloader = document.getElementById('preloader');
-            setTimeout(() => {
-                preloader.style.opacity = '0';
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                }, 600);
-            }, 1200);
-        }
-        
-        function enterPortfolio() {
-            const frontPage = document.getElementById('front-page');
-            const mainPortfolio = document.getElementById('main-portfolio');
-            
-            frontPage.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            frontPage.style.opacity = '0';
-            frontPage.style.transform = 'translateY(-20px)';
-            
-            setTimeout(() => {
-                frontPage.style.display = 'none';
-                mainPortfolio.classList.remove('hidden');
-                mainPortfolio.style.opacity = '0';
-                mainPortfolio.style.transition = 'opacity 0.8s ease';
-                
-                setTimeout(() => {
-                    mainPortfolio.style.opacity = '1';
-                    initScrollAnimations();
-                }, 50);
-            }, 600);
-        }
-        
         function initNavbar() {
             const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                navbar.classList.toggle('nav-scrolled', window.scrollY > 50);
-                
-                const backToTop = document.getElementById('back-to-top');
-                const portfolioIsOpen = !document.getElementById('main-portfolio').classList.contains('hidden');
-                if (portfolioIsOpen && window.scrollY > 600) {
-                    backToTop.classList.add('show');
-                } else {
-                    backToTop.classList.remove('show');
-                }
-            });
-            
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            mobileBtn.addEventListener('click', () => {
-                const existingMenu = document.getElementById('mobile-menu');
-                if (existingMenu) {
-                    existingMenu.remove();
-                    mobileBtn.setAttribute('aria-expanded', 'false');
-                    return;
-                }
+            const button = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('#nav-links a');
+            const sections = Array.from(links, link => document.querySelector(link.hash));
 
-                const nav = document.createElement('div');
-                nav.id = 'mobile-menu';
-                nav.className = `fixed inset-0 bg-[#0f0f0f]/95 z-[60] flex flex-col items-center justify-center text-center`;
-                nav.innerHTML = `
-                    <div class="flex flex-col gap-y-8 text-2xl">
-                        <a href="#about" class="hover:text-[#d4af37]">About</a>
-                        <a href="#skills" class="hover:text-[#d4af37]">Skills</a>
-                        <a href="#experience" class="hover:text-[#d4af37]">Experience</a>
-                        <a href="#projects" class="hover:text-[#d4af37]">Projects</a>
-                        <a href="#education" class="hover:text-[#d4af37]">Education</a>
-                        <a href="#contact" class="hover:text-[#d4af37]">Contact</a>
-                    </div>
-                    <button id="mobile-menu-close" type="button" class="absolute top-8 right-8 text-3xl text-[#d4af37] bg-transparent border-0" aria-label="Close menu">
-                        <i class="fas fa-times"></i>
-                    </button>
-                `;
-                document.body.appendChild(nav);
-                mobileBtn.setAttribute('aria-expanded', 'true');
-
-                const closeMenu = () => {
-                    nav.remove();
-                    mobileBtn.setAttribute('aria-expanded', 'false');
-                };
-
-                nav.querySelector('#mobile-menu-close').addEventListener('click', closeMenu);
-                nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-            });
-        }
-        
-        function initScrollAnimations() {
-            const elements = document.querySelectorAll('.fade-up');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.classList.add('show');
-                        }, index * 100);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-            
-            elements.forEach(el => observer.observe(el));
-        }
-        
-        function initProgressBars() {
-            console.log('%c[Skills] Progress bars removed for cleaner design', 'color:#d4af37');
-        }
-        
-        let chatOpen = false;
-        
-        function toggleChatbot() {
-            const windowEl = document.getElementById('chatbot-window');
-            const chatbotButton = document.getElementById('chatbot-button');
-            chatOpen = !chatOpen;
-            
-            if (chatOpen) {
-                windowEl.classList.remove('hidden');
-                windowEl.style.display = 'block';
-                chatbotButton.setAttribute('aria-expanded', 'true');
-                
-                const messages = document.getElementById('chat-messages');
-                if (messages.children.length === 0) {
-                    addBotMessage("Hello! I'm Ralph's AI assistant. Feel free to ask me anything about Ralph.");
-                    showQuickReplies();
-                }
-                document.getElementById('chat-input').focus();
-            } else {
-                windowEl.style.display = 'none';
-                chatbotButton.setAttribute('aria-expanded', 'false');
+            for (const link of links) {
+                menu.querySelector('div').append(link.cloneNode(true));
             }
+            button.addEventListener('click', () => {
+                menu.showModal();
+                button.setAttribute('aria-expanded', 'true');
+            });
+            menu.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+            menu.addEventListener('click', event => {
+                if (event.target.closest('a, button')) menu.close();
+            });
+            matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+                if (event.matches) menu.close();
+            });
+
+            const navLinks = navbar.querySelectorAll('.nav-link');
+            let current;
+            function markSection() {
+                const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+                const marker = navbar.offsetHeight + Math.min(innerHeight * 0.25, 180);
+                const active = atBottom ? sections.at(-1) : sections.findLast(section =>
+                    section.getBoundingClientRect().top <= marker
+                );
+                if (current === active) return;
+                current = active;
+                for (const link of navLinks) {
+                    if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                }
+            }
+            window.addEventListener('scroll', markSection, { passive: true });
+            window.addEventListener('resize', markSection);
+            markSection();
         }
-        
+
+        function initScrollAnimations() {
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        }
+
         function addBotMessage(text) {
             const messages = document.getElementById('chat-messages');
             const msgDiv = document.createElement('div');
@@ -1272,7 +1216,7 @@ IMPORTANT FORMATTING:
             typingDiv.className = 'chat-message flex gap-x-3';
             typingDiv.innerHTML = `
                 <div class="w-8 h-8 rounded-full bg-[#d4af37] flex-shrink-0 flex items-center justify-center">
-                    <i class="fas fa-robot text-[#0f0f0f] text-sm"></i>
+                    <i class="fas fa-robot text-[#0f0f0f] text-sm" aria-hidden="true"></i>
                 </div>
                 <div class="typing-indicator">
                     <div class="typing-dot"></div>
@@ -1336,8 +1280,19 @@ IMPORTANT FORMATTING:
         }
 
         function initChatbot() {
-            document.getElementById('chatbot-button').addEventListener('click', toggleChatbot);
-            document.getElementById('chatbot-close').addEventListener('click', toggleChatbot);
+            const chat = document.getElementById('chatbot-window');
+            const button = document.getElementById('chatbot-button');
+            button.addEventListener('click', () => {
+                if (!document.getElementById('chat-messages').children.length) {
+                    addBotMessage("Hello! I'm Ralph's AI assistant. Feel free to ask me anything about Ralph.");
+                    showQuickReplies();
+                }
+                chat.showModal();
+                button.setAttribute('aria-expanded', 'true');
+                document.getElementById('chat-input').focus();
+            });
+            chat.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+            document.getElementById('chatbot-close').addEventListener('click', () => chat.close());
             document.getElementById('chat-send').addEventListener('click', sendMessage);
             document.getElementById('chat-input').addEventListener('keydown', event => {
                 if (event.key === 'Enter' && !event.shiftKey) {
@@ -1348,7 +1303,7 @@ IMPORTANT FORMATTING:
             console.log('%c[Chatbot] Strict mode + Anti-spam enabled', 'color:#d4af37');
         }
         
-        const projects = [ /* same as before */ 
+        const projects = [
             {
                 id: 0,
                 title: "Little Steps",
@@ -1419,8 +1374,6 @@ IMPORTANT FORMATTING:
             const project = projects[index];
             const modal = document.getElementById('project-modal');
             
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
             
             document.getElementById('modal-project-title').innerHTML = 
                 `${project.title} <span class="text-[#d4af37] text-base align-super">— ${project.year}</span>`;
@@ -1431,7 +1384,6 @@ IMPORTANT FORMATTING:
                 const player = document.getElementById(project.previewId);
                 player.querySelector('video').pause();
                 media.replaceChildren(player);
-                document.getElementById('modal-close').focus({ preventScroll: true });
             } else {
                 media.innerHTML = `<img src="${project.image}" alt="${project.title}" class="w-full max-h-[420px] object-cover">`;
             }
@@ -1449,6 +1401,8 @@ IMPORTANT FORMATTING:
             document.getElementById('modal-role').innerHTML = project.role;
             setProjectLink(document.getElementById('modal-live-link'), project.liveLink);
             setProjectLink(document.getElementById('modal-github-link'), project.githubLink);
+            modal.showModal();
+            document.getElementById('modal-close').focus({ preventScroll: true });
         }
 
         function setProjectLink(link, href) {
@@ -1463,20 +1417,7 @@ IMPORTANT FORMATTING:
             }
         }
         
-        function hideProjectModal() {
-            const modal = document.getElementById('project-modal');
-            const player = modal.querySelector('#filepop-player');
-            if (player) {
-                player.querySelector('video').pause();
-                document.getElementById('filepop-media').append(player);
-                document.querySelector('[data-project-index="3"]').focus({ preventScroll: true });
-            }
-            modal.style.display = 'none';
-            document.body.style.overflow = 'visible';
-        }
-
         function initButtons() {
-            document.getElementById('enter-portfolio-btn').addEventListener('click', enterPortfolio);
             const preview = document.getElementById('filepop-preview');
             const play = document.getElementById('filepop-play');
             preview.controls = false;
@@ -1493,152 +1434,66 @@ IMPORTANT FORMATTING:
                     // Leave native controls available if the browser blocks playback.
                 });
             });
-            document.getElementById('back-to-top').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-            document.querySelectorAll('[data-project-index]').forEach(card => {
-                const openProject = () => showProjectModal(Number(card.dataset.projectIndex));
-                card.addEventListener('click', openProject);
-                card.addEventListener('keydown', event => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        openProject();
-                    }
+            const modal = document.getElementById('project-modal');
+            document.querySelectorAll('[data-project-index]').forEach(button => {
+                button.addEventListener('click', () => {
+                    button.focus({ preventScroll: true });
+                    showProjectModal(Number(button.dataset.projectIndex));
                 });
             });
-
-            const modal = document.getElementById('project-modal');
-            modal.addEventListener('click', event => {
-                if (event.target === modal) hideProjectModal();
+            document.getElementById('modal-close').addEventListener('click', () => modal.close());
+            modal.addEventListener('close', () => {
+                const player = modal.querySelector('#filepop-player');
+                if (player) {
+                    preview.pause();
+                    document.getElementById('filepop-media').append(player);
+                }
             });
-            document.getElementById('modal-close').addEventListener('click', hideProjectModal);
+
+            for (const dialog of document.querySelectorAll('dialog')) {
+                dialog.addEventListener('click', event => {
+                    if (event.target !== dialog) return;
+                    const rect = dialog.getBoundingClientRect();
+                    if (event.clientX < rect.left || event.clientX > rect.right ||
+                        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+                });
+            }
         }
-        
+
         function initContactForm() {
             const form = document.getElementById('contact-form');
             const message = document.getElementById('message');
             const count = document.getElementById('char-count');
-            const toast = document.createElement('div');
-            toast.id = 'success-toast';
-            toast.className = 'hidden fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#111111] border border-[#d4af37]/40 px-8 py-4 rounded-2xl items-center gap-x-4 shadow-2xl';
-            toast.innerHTML = `
-                <div class="text-[#d4af37]">
-                    <i class="fas fa-envelope-open-text text-2xl"></i>
-                </div>
-                <div>
-                    <div class="font-medium">Email draft prepared.</div>
-                    <div class="text-xs text-[#f5f5f0]/60">Send it from your email app to reach Ralph.</div>
-                </div>
-            `;
-            document.body.appendChild(toast);
-
-            message.addEventListener('input', () => {
-                count.textContent = `${message.value.length} / 500`;
+            const status = document.getElementById('form-status');
+            const hint = status.textContent;
+            form.addEventListener('input', event => {
+                event.target.setCustomValidity('');
+                count.textContent = message.value.length + ' / ' + message.maxLength;
+                status.textContent = hint;
             });
-            
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const btn = form.querySelector('button');
-                const original = btn.innerHTML;
-                const formData = new FormData(form);
-                const name = String(formData.get('name') || '').trim();
-                const email = String(formData.get('email') || '').trim();
-                const body = String(formData.get('message') || '').trim();
-
-                if (!name || !email || !body) {
-                    form.reportValidity();
-                    return;
-                }
-
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                    form.reportValidity();
-                    return;
-                }
-
-                btn.innerHTML = `<span class="flex items-center justify-center gap-x-2"><i class="fas fa-spinner fa-spin"></i> PREPARING...</span>`;
-                btn.disabled = true;
-                
-                setTimeout(() => {
-                    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-                    const mailBody = encodeURIComponent(`${body}\n\nFrom: ${name}\nEmail: ${email}`);
-                    window.location.href = `mailto:hiimralphhh@gmail.com?subject=${subject}&body=${mailBody}`;
-                    form.reset();
-                    count.textContent = '0 / 500';
-                    btn.innerHTML = original;
-                    btn.disabled = false;
-                    toast.style.display = 'flex';
-                    
-                    setTimeout(() => {
-                        toast.style.transition = 'all 0.5s ease';
-                        toast.style.opacity = '0';
-                        setTimeout(() => {
-                            toast.style.display = 'none';
-                            toast.style.opacity = '1';
-                            toast.style.transition = '';
-                        }, 500);
-                    }, 3500);
-                }, 1450);
-            });
-        }
-        
-        function initSmoothScroll() {
-            document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        e.preventDefault();
-                        const offsetPosition = target.getBoundingClientRect().top + window.scrollY - 80;
-                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                for (const field of form.querySelectorAll('[required]')) {
+                    if (!field.value.trim()) field.setCustomValidity('Please fill in this field.');
+                    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+                        field.setCustomValidity('Enter an email address with a domain, like name@example.com.');
                     }
-                });
+                    if (!field.reportValidity()) return;
+                }
+                const name = form.elements.namedItem('name').value.trim();
+                const email = form.elements.namedItem('email').value.trim();
+                const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+                const body = encodeURIComponent(message.value.trim() + '\n\nFrom: ' + name + '\nEmail: ' + email);
+                status.textContent = "Send the draft from your email app. If it didn't open, email hiimralphhh@gmail.com directly.";
+                window.location.href = 'mailto:hiimralphhh@gmail.com?subject=' + subject + '&body=' + body;
             });
         }
-        
-        function initializePortfolio() {
-            initializeTailwind();
-            initPreloader();
-            initNavbar();
-            initProgressBars();
-            initButtons();
-            initContactForm();
-            initSmoothScroll();
-            initChatbot();
 
-            function openFilepopLink() {
-                if (location.hash !== '#filepop') return;
-                document.getElementById('front-page').style.display = 'none';
-                const main = document.getElementById('main-portfolio');
-                if (main.classList.contains('hidden')) {
-                    document.getElementById('projects').classList.add('show');
-                    main.classList.remove('hidden');
-                    initScrollAnimations();
-                }
-                const card = document.getElementById('filepop');
-                card.scrollIntoView({ block: card.offsetHeight + 160 > innerHeight ? 'start' : 'center', behavior: 'instant' });
-            }
-            openFilepopLink();
-            window.addEventListener('hashchange', openFilepopLink);
-            
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    const modal = document.getElementById('project-modal');
-                    const chat = document.getElementById('chatbot-window');
-                    
-                    if (modal.style.display === 'flex') {
-                        hideProjectModal();
-                    } else if (!chat.classList.contains('hidden') && chat.style.display !== 'none') {
-                        chat.style.display = 'none';
-                        chatOpen = false;
-                        document.getElementById('chatbot-button').setAttribute('aria-expanded', 'false');
-                    }
-                }
-            });
-            
-            console.log('%c[Portfolio] Strict AI + Anti-spam enabled!', 'color:#d4af37');
-        }
-        
-        window.onload = initializePortfolio;
+        initNavbar();
+        initScrollAnimations();
+        initButtons();
+        initContactForm();
+        initChatbot();
     </script>
 </body>
 </html>
