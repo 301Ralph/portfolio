@@ -229,6 +229,15 @@
             max-width: calc(100vw - 2rem);
         }
 
+        body:has(#filepop:target) #navbar.nav-scrolled {
+            background-color: #0f0f0f;
+        }
+
+        @media (max-width: 639px) and (max-height: 760px) {
+            /* The same stack is listed in Project Details on short screens. */
+            #filepop .filepop-tech { display: none; }
+        }
+
         @media (max-width: 640px) {
             html,
             body {
@@ -743,6 +752,53 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Project 4: Filepop -->
+                <article id="filepop" aria-labelledby="filepop-title" class="portfolio-item premium-card scroll-my-24 lg:col-span-3 grid lg:grid-cols-2 items-center bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
+                    <div id="filepop-media" class="aspect-[8/5] bg-black">
+                        <div id="filepop-player" class="relative">
+                            <video id="filepop-preview" class="block w-full" width="1440" height="900"
+                                   aria-label="Filepop video preview" aria-describedby="filepop-summary"
+                                   controls playsinline preload="none"
+                                   poster="https://filepop-wheat.vercel.app/preview/filepop.png"
+                                   src="https://filepop-wheat.vercel.app/preview/filepop-tour.mp4">
+                                <a href="https://filepop-wheat.vercel.app/#demo">Watch the Filepop preview</a>
+                            </video>
+                            <button id="filepop-play" type="button" hidden aria-label="Watch Filepop preview, 22 seconds"
+                                    class="absolute inset-0 w-full bg-gradient-to-t from-black/55 via-transparent to-transparent">
+                                <span class="absolute bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-3 whitespace-nowrap px-5 py-3 rounded-full bg-[#0f0f0f]/95 border border-[#d4af37]/50 text-sm font-medium">
+                                    <i class="fas fa-play text-[#d4af37] text-xs" aria-hidden="true"></i>
+                                    Watch preview <span class="text-xs text-[#f5f5f0]/70">0:22</span>
+                                </span>
+                            </button>
+                            <a id="filepop-fallback" hidden href="https://filepop-wheat.vercel.app/#demo" target="_blank" rel="noopener noreferrer"
+                               class="absolute inset-x-0 bottom-0 bg-black/90 text-[#d4af37] py-4 text-center">Watch preview on Filepop ↗</a>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 lg:p-10">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 id="filepop-title" class="font-semibold text-2xl">Filepop</h3>
+                                <p class="text-sm text-[#f5f5f0]/60">Browser-based file toolkit</p>
+                            </div>
+                            <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">2026</span>
+                        </div>
+                        <p id="filepop-summary" class="mt-4 text-sm text-[#f5f5f0]/70">Trim a video, extract an MP3, merge PDFs or resize an image. All 16 tools run in the browser, so local files stay on your device.</p>
+                        <div class="filepop-tech mt-5 flex flex-wrap gap-2">
+                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">React</span>
+                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">TypeScript</span>
+                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">FFmpeg.wasm</span>
+                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">PDF.js</span>
+                        </div>
+                        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                            <a href="https://filepop-wheat.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f]">
+                                <span>View Live Demo</span>
+                                <i class="fas fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" data-project-index="3" aria-controls="project-modal" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-white/20 hover:bg-white/5">Project Details</button>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
         
@@ -972,6 +1028,7 @@ About Ralph:
   • Little Steps (Child Growth Tracking System) - Team Leader
   • Visitor's Log Walk-in System (for Casa Hacienda de Tejeros)
   • De Chavez Waterhaus (Water Delivery Management Platform - Real Client Project)
+  • Filepop (16 browser-based tools for audio, video, images and PDFs) - https://filepop-wheat.vercel.app/
 - Work Experience:
   • Robot Operator at Astro Robotics (Aug 2025 – Apr 2026)
   • IT Intern at Casa Hacienda de Tejeros (Feb 2025 – May 2025)
@@ -1340,6 +1397,21 @@ IMPORTANT FORMATTING:
                 role: "Full Stack Developer (Real Client Project)",
                 liveLink: "https://dechavezwaterhaus.infinityfree.me/index.php",
                 githubLink: "https://github.com/301Ralph/DeChavezWaterhaus"
+            },
+            {
+                id: 3,
+                title: "Filepop",
+                year: "2026",
+                previewId: "filepop-player",
+                description: "Filepop brings 16 audio, video, PDF and image tools into one workspace. Drop in a file to see compatible tools, or paste a direct media link to save an MP3 or MP4.",
+                highlights: [
+                    "Used FFmpeg in a Web Worker to process media without blocking the interface.",
+                    "Built PDF merging, page selection and image conversion that run on the user's device.",
+                    "Added file previews, favorites and a recent files list that clears on reload."
+                ],
+                tech: ["React", "TypeScript", "Vite", "FFmpeg.wasm", "PDF.js", "pdf-lib"],
+                role: "Frontend Developer",
+                liveLink: "https://filepop-wheat.vercel.app/"
             }
         ];
         
@@ -1353,8 +1425,16 @@ IMPORTANT FORMATTING:
             document.getElementById('modal-project-title').innerHTML = 
                 `${project.title} <span class="text-[#d4af37] text-base align-super">— ${project.year}</span>`;
             
-            document.getElementById('modal-image-container').innerHTML = 
-                `<img src="${project.image}" alt="${project.title}" class="w-full max-h-[420px] object-cover">`;
+            const media = document.getElementById('modal-image-container');
+            modal.querySelector('.modal-scroll').scrollTop = 0;
+            if (project.previewId) {
+                const player = document.getElementById(project.previewId);
+                player.querySelector('video').pause();
+                media.replaceChildren(player);
+                document.getElementById('modal-close').focus({ preventScroll: true });
+            } else {
+                media.innerHTML = `<img src="${project.image}" alt="${project.title}" class="w-full max-h-[420px] object-cover">`;
+            }
             
             document.getElementById('modal-description').innerHTML = project.description;
             
@@ -1385,12 +1465,34 @@ IMPORTANT FORMATTING:
         
         function hideProjectModal() {
             const modal = document.getElementById('project-modal');
+            const player = modal.querySelector('#filepop-player');
+            if (player) {
+                player.querySelector('video').pause();
+                document.getElementById('filepop-media').append(player);
+                document.querySelector('[data-project-index="3"]').focus({ preventScroll: true });
+            }
             modal.style.display = 'none';
             document.body.style.overflow = 'visible';
         }
 
         function initButtons() {
             document.getElementById('enter-portfolio-btn').addEventListener('click', enterPortfolio);
+            const preview = document.getElementById('filepop-preview');
+            const play = document.getElementById('filepop-play');
+            preview.controls = false;
+            play.hidden = false;
+            preview.addEventListener('error', () => {
+                play.hidden = true;
+                document.getElementById('filepop-fallback').hidden = false;
+            });
+            play.addEventListener('click', () => {
+                play.hidden = true;
+                preview.controls = true;
+                preview.focus({ preventScroll: true });
+                preview.play().catch(() => {
+                    // Leave native controls available if the browser blocks playback.
+                });
+            });
             document.getElementById('back-to-top').addEventListener('click', () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
@@ -1481,7 +1583,7 @@ IMPORTANT FORMATTING:
         }
         
         function initSmoothScroll() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
                     const target = document.querySelector(this.getAttribute('href'));
                     if (target) {
@@ -1502,6 +1604,21 @@ IMPORTANT FORMATTING:
             initContactForm();
             initSmoothScroll();
             initChatbot();
+
+            function openFilepopLink() {
+                if (location.hash !== '#filepop') return;
+                document.getElementById('front-page').style.display = 'none';
+                const main = document.getElementById('main-portfolio');
+                if (main.classList.contains('hidden')) {
+                    document.getElementById('projects').classList.add('show');
+                    main.classList.remove('hidden');
+                    initScrollAnimations();
+                }
+                const card = document.getElementById('filepop');
+                card.scrollIntoView({ block: card.offsetHeight + 160 > innerHeight ? 'start' : 'center', behavior: 'instant' });
+            }
+            openFilepopLink();
+            window.addEventListener('hashchange', openFilepopLink);
             
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape') {
