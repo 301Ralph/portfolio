@@ -1,1499 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <meta name="description" content="Ralph Aian Escote - Aspiring Web Developer from Cavite, Philippines.">
-    <meta name="keywords" content="Ralph Aian Escote, web developer, portfolio">
-    <meta name="author" content="Ralph Aian Escote">
-    
-    <title>Ralph Aian Escote • Aspiring Web Developer</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        body { 
-            font-family: 'Inter', system-ui, sans-serif;
-            background-image: 
-                linear-gradient(rgba(15,15,15,0.97), rgba(15,15,15,0.97)),
-                url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27 viewBox=%270 0 100 100%27%3E%3Cfilter id=%27noise%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%27 height=%27100%27 filter=%27url(%23noise)%27 opacity=%270.06%27/%3E%3C/svg%27');
-            background-size: cover;
-        }
-        
-        .heading-serif {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 700;
-            letter-spacing: 0;
-        }
-
-        .heading-serif.tracking-tight,
-        .heading-serif.tracking-tighter {
-            letter-spacing: 0 !important;
-        }
-
-        .luxury-bg { background-color: #0f0f0f; }
-
-        .nav-link {
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0; height: 1px;
-            bottom: -2px; left: 0;
-            background-color: #d4af37;
-            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .nav-link:hover::after { width: 100%; }
-
-        .premium-card {
-            transition: box-shadow 220ms ease, border-color 220ms ease;
-            box-shadow: 0 10px 30px -15px rgb(0 0 0 / 0.3),
-                        inset 0 0 0 1px rgba(212, 175, 55, 0.08);
-        }
-        .premium-card:is(:hover, :focus-within) {
-            box-shadow: 0 25px 50px -12px rgb(212 175 55 / 0.15),
-                        inset 0 0 0 1px rgba(212, 175, 55, 0.2);
-        }
-
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, #d4af37, transparent);
-            opacity: 0.3;
-            position: relative;
-            overflow: hidden;
-        }
-        .typing-indicator {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 8px 12px;
-            background: #1a1a1a;
-            border-radius: 20px;
-            width: fit-content;
-        }
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            background: #d4af37;
-            border-radius: 50%;
-            animation: typingBounce 1.2s infinite ease-in-out;
-        }
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes typingBounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-
-        .glow-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glow-btn:hover {
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
-            transform: translateY(-2px);
-        }
-
-        @keyframes reveal {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: none; }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .fade-up.show:not(:target):not(:focus-within) { animation: reveal 300ms ease-out; }
-            html { scroll-behavior: smooth; }
-        }
-
-        .skill-card {
-            position: relative;
-            overflow: hidden;
-            min-height: 9.75rem;
-            transition: transform 0.3s cubic-bezier(0.23, 1.0, 0.32, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .skill-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--brand, #d4af37) 34%, transparent), transparent 62%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-6px);
-            border-color: color-mix(in srgb, var(--brand, #d4af37) 46%, transparent);
-            box-shadow: 0 22px 45px -28px color-mix(in srgb, var(--brand, #d4af37) 70%, transparent);
-        }
-
-        .skill-card:hover::before {
-            opacity: 1;
-        }
-
-        .skill-icon {
-            position: relative;
-            background: color-mix(in srgb, var(--brand, #d4af37) 15%, #111111);
-            border: 1px solid color-mix(in srgb, var(--brand, #d4af37) 45%, transparent);
-            transition: transform 0.4s cubic-bezier(0.23, 1.0, 0.32, 1), box-shadow 0.3s ease;
-            box-shadow: 0 10px 25px -8px color-mix(in srgb, var(--brand, #d4af37) 55%, transparent);
-            z-index: 1;
-        }
-
-        .skill-card:hover .skill-icon {
-            transform: translateY(-3px) scale(1.06);
-        }
-
-        .skill-logo {
-            width: 3rem;
-            height: 3rem;
-            object-fit: contain;
-        }
-
-        .monochrome-logo {
-            filter: brightness(0) invert(1);
-        }
-
-        :root {
-            color-scheme: dark;
-            --gold: #d4af37;
-            --surface: #0f0f0f;
-            --nav-height: 4.75rem;
-            scroll-padding-top: var(--nav-height);
-        }
-
-        :is(a, button, input, textarea, video):focus-visible {
-            outline: 3px solid #ffe8a0 !important;
-            outline-offset: 4px;
-            box-shadow: 0 0 0 4px var(--surface);
-        }
-        :is(a, button) { touch-action: manipulation; transition: color 180ms, background-color 180ms; }
-        :is(a, button):active { opacity: .85; }
-        :is(a, button, input, textarea, video) { scroll-margin-block: 1rem; }
-        :is(button, a:not(.sr-only)) { min-height: 44px; }
-        :is(#front-page, #navbar, #about, #contact, footer) a { display: inline-flex; align-items: center; }
-        #front-page { min-height: 100svh; }
-        #front-page h1 { font-size: clamp(2.5rem, min(13vw, 11vh), 5.75rem); }
-        #front-page p { text-wrap: balance; }
-        #front-page p:first-of-type { font-size: clamp(1.25rem, 6vw, 2.25rem); }
-        #front-page .animate-pulse { animation-iteration-count: 2; }
-        #front-page > div:first-child { opacity: .65; }
-
-        #navbar {
-            background: var(--surface);
-            border-bottom: 1px solid rgb(212 175 55 / 18%);
-        }
-        #navbar > div > div { height: var(--nav-height); }
-        #navbar .brand { min-width: 0; }
-        #navbar .brand > span { text-overflow: ellipsis; overflow: hidden; }
-        #navbar .brand > div { flex-shrink: 0; }
-        #navbar .nav-link { justify-content: center; }
-        .nav-link[aria-current] { color: var(--gold); }
-        #nav-links a::after { bottom: 4px; }
-        #nav-links [aria-current]::after { width: 100%; }
-        #mobile-menu [aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-        .brand { white-space: nowrap; }
-        #main-portfolio main > section { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-        #main-portfolio main > section > .section-divider { margin-block: 0 2.5rem; }
-        #main-portfolio h2 { font-size: clamp(2.1rem, 5vw, 3.75rem); line-height: 1.1; text-wrap: balance; }
-        #skills .category-header { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
-        #skills .skill-card { padding-inline: .5rem; justify-content: center; min-width: 0; overflow-wrap: anywhere; }
-        #experience .space-y-2, #education .text-sm { font-size: 1rem; line-height: 1.6; }
-        .primary-action, #modal-live-link { background: var(--gold); color: var(--surface); font-weight: 600; }
-        .primary-action:hover, #modal-live-link:hover { background: #f0d574; color: var(--surface); }
-        #filepop {
-            scroll-margin-top: 1.5rem;
-            border-color: rgb(212 175 55 / 34%);
-            background: linear-gradient(105deg, #111 60%, #1b1810);
-        }
-        #filepop-title { margin-bottom: .5rem; }
-        #filepop-preview { aspect-ratio: 8/5; height: auto; object-fit: contain; background: #000; }
-        #filepop-player :focus-visible { outline-offset: -5px; }
-        #filepop-play:focus-visible span:first-child { box-shadow: 0 0 0 3px #ffe8a0; }
-        #filepop .filepop-actions > * { border-radius: 999px; }
-        #filepop .filepop-actions button, #modal-github-link { border-color: #79766b; }
-        .project-card button::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 1.5rem;
-        }
-        .project-card:hover button { color: #fff; }
-        #contact a { overflow-wrap: anywhere; }
-        #contact .luxury-input, #chat-input { font-size: 1rem; min-width: 0; border-color: #8a7a45; }
-        #contact .space-y-4 > * + * { margin-top: .5rem; }
-        #contact .luxury-input:focus { border-color: var(--gold); }
-        #form-status { margin-top: .75rem; text-align: center; }
-        #char-count { color: #bfbfb8; }
-
-        body:has(dialog[open]) { overflow: hidden; }
-        dialog {
-            margin: auto;
-            color: inherit;
-            background: var(--surface);
-            max-width: calc(100vw - 2rem);
-            max-height: calc(100dvh - 2rem);
-            overscroll-behavior: contain;
-        }
-        dialog::backdrop { background: rgb(0 0 0 / 82%); }
-        #mobile-menu { width: 24rem; padding: 1rem 1rem 2rem; border: 1px solid #524321; border-radius: 1.5rem; }
-        #project-modal { width: 56rem; background: transparent; }
-        .modal { max-height: min(92dvh, 100dvh - 2rem); }
-        .modal-scroll { overscroll-behavior: contain; }
-        #chatbot-window { margin-right: max(1rem, (100vw - 76rem) / 2); }
-        #chatbot-window[open] { display: flex; flex-direction: column; }
-        #chatbot-close { min-width: 44px; }
-        #chatbot-window #chat-input { font-size: 1rem; min-width: 0; }
-        #chat-messages { min-height: 6rem; overflow-wrap: anywhere; }
-        #quick-replies button { flex: 1; padding-inline: .4rem; }
-        @media (min-width: 1024px) and (max-width: 1130px) {
-            #navbar .primary-action { display: none; }
-        }
-        @media (min-width: 640px) and (max-width: 1023px) {
-            #skills .grid-cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .project-card { display: grid; grid-template-columns: 40% 1fr; align-items: center; overflow: hidden; }
-            .project-card img { height: 100%; border-radius: 0; }
-            #filepop { grid-template-columns: 1fr 1fr; }
-            #filepop > div:last-child { padding: 1.25rem; }
-            #filepop .filepop-tech { display: none; }
-            #filepop .filepop-actions > * { flex: 1 1 auto; padding-inline: .75rem; }
-        }
-        @media (max-width: 1023px) {
-            :root { --nav-height: 4.25rem; }
-            #main-portfolio main > section, #navbar > div, footer > div { padding-inline: clamp(1.25rem, 4.5vw, 2rem); }
-            #skills .skill-card { min-height: 8rem; padding-block: .875rem; }
-            #skills .skill-icon { margin-bottom: .5rem; }
-            #about > .grid { gap: 2rem; }
-            #about .lg\:col-span-5 { width: 95%; margin-inline: auto; }
-            #contact br { display: none; }
-            #navbar .brand > span { font-size: 1.1rem; }
-        }
-        @media (max-width: 639px) {
-            #main-portfolio main > section { padding-block: 2rem; }
-            #main-portfolio main > section > .section-divider { margin-bottom: 1.5rem; }
-            #main-portfolio h2 { font-size: clamp(1.875rem, 8.65vw, 2.375rem); }
-            #projects .grid { gap: 1.5rem; }
-            #projects #filepop { gap: 0; scroll-margin-top: 1rem; }
-            #filepop-title { font-size: 2rem; }
-            #filepop-summary { margin-top: .75rem; line-height: 1.5; }
-            .filepop-actions { margin-top: 1.25rem; gap: .625rem; }
-            #filepop .filepop-actions > * { flex: 1 1 auto; padding-inline: .625rem; }
-            #filepop .filepop-actions { gap: .5rem; }
-            #filepop .filepop-tech { gap: .375rem; }
-            #filepop .filepop-tech span { padding-inline: .375rem; }
-            #project-modal .modal > div { padding: 1rem; }
-            #modal-project-title { font-size: 1.25rem; line-height: 1.35; }
-            #chatbot-window { margin-inline: auto; }
-            #skills .skill-card > span { font-size: .875rem; }
-            #contact .gap-x-4 { gap: .625rem; }
-            footer > div { align-items: flex-start; }
-        }
-        @media (max-width: 374px) {
-            #navbar .brand > span { font-size: .875rem; }
-            #navbar .brand { gap: .5rem; }
-            #filepop > div:last-child { padding: 1rem; }
-            #filepop .filepop-actions > * { width: 100%; }
-            #filepop .filepop-tech { display: none; }
-        }
-        @media (max-width: 639px) and (max-height: 760px) {
-            #filepop .filepop-tech { display: none; }
-            #front-page { padding-block: 2rem; }
-            #front-page .mb-8, #front-page .mb-10 { margin-bottom: 1.25rem; }
-            #view-projects { margin-top: 1.25rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-            .skill-card:hover, .skill-card:hover .skill-icon, .glow-btn:hover { transform: none; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Ralph Aian Escote — Web Developer in Cavite</title>
+  <meta name="description" content="Explore Ralph Aian Escote’s web development projects, from Filepop’s in-browser media tools to ordering and scheduling for De Chavez Waterhaus.">
+  <meta property="og:title" content="Ralph Aian Escote — Web Developer">
+  <meta property="og:description" content="Web apps for everyday tasks. Explore the projects, watch walkthroughs and get in touch.">
+  <meta property="og:image" content="https://raiaportfolio.vercel.app/showcase/filepop.png">
+  <link rel="icon" href="showcase/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="showcase/playfair.woff2" crossorigin>
+  <link rel="stylesheet" href="showcase/font.css">
+  <link rel="stylesheet" href="showcase/site.css">
+  <script defer src="showcase/site.js"></script>
 </head>
-<body class="luxury-bg text-[#f5f5f0]">
-
-    <!-- Skip to main content -->
-    <a href="#about" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-[#d4af37] focus:text-[#0f0f0f] focus:px-4 focus:py-2 focus:rounded-lg focus:font-medium">
-        Skip to main content
-    </a>
-
-    <!-- FRONT PAGE -->
-    <header id="front-page" class="min-h-screen py-12 flex items-center justify-center relative">
-        <div class="absolute inset-0 bg-[radial-gradient(#1a1a1a_0.8px,transparent_1px)] bg-[length:4px_4px]"></div>
-        
-        <div class="relative z-10 text-center px-6 max-w-4xl">
-            <div class="inline-flex items-center gap-x-2 px-5 py-1.5 rounded-full border border-[#d4af37]/30 mb-8">
-                <div class="w-2 h-2 bg-[#d4af37] rounded-full animate-pulse"></div>
-                <span class="text-xs tracking-[2.5px] font-medium text-[#d4af37]/80">CAVITE, PHILIPPINES</span>
-            </div>
-            
-            <h1 class="text-7xl md:text-[92px] leading-[1.02] tracking-tighter heading-serif mb-4">
-                RALPH AIAN<br>ESCOTE
-            </h1>
-            
-            <p class="text-3xl md:text-4xl text-[#d4af37] font-light tracking-tight mb-8">Aspiring Web Developer</p>
-            
-            <p class="max-w-lg mx-auto text-lg text-[#f5f5f0]/70 mb-10 refined-text">
-                I build web apps for everyday tasks, from editing files in your browser to scheduling water deliveries.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a id="enter-portfolio-btn" href="#about" class="group glow-btn inline-flex items-center justify-center gap-x-3 px-10 py-4 rounded-full bg-[#d4af37] text-[#0f0f0f] font-semibold text-sm tracking-wider hover:bg-white transition-all duration-300">
-                    <span>ENTER PORTFOLIO</span>
-                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition" aria-hidden="true"></i>
-                </a>
-                
-                <a href="newresume.pdf" download="Ralph_Aian_Escote_Resume.pdf"
-                   class="glow-btn inline-flex items-center justify-center gap-x-3 px-8 py-4 rounded-full border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f] text-sm tracking-wider transition-all">
-                    <i class="fas fa-download" aria-hidden="true"></i>
-                    <span>DOWNLOAD RESUME</span>
-                </a>
-            </div>
-            
-            <a id="view-projects" href="#projects" class="mt-8 inline-flex items-center gap-3 text-sm text-[#d4af37] hover:text-white">
-                View featured projects <i class="fas fa-arrow-down text-xs" aria-hidden="true"></i>
-            </a>
-        </div>
-    </header>
-
-    <div id="main-portfolio">
-        <nav id="navbar" aria-label="Main navigation" class="sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-8">
-                <div class="flex items-center justify-between h-20">
-                    <a href="#front-page" title="Back to top" class="brand flex items-center gap-x-3">
-                        <div aria-hidden="true" class="w-11 h-11 rounded-full border border-[#d4af37] flex items-center justify-center">
-                            <span class="text-[#d4af37] text-sm font-bold tracking-tight">RAE</span>
-                        </div>
-                        <span class="font-semibold text-xl tracking-tight">Ralph Aian Escote</span>
-                    </a>
-                    
-                    <div id="nav-links" class="hidden lg:flex items-center gap-x-5 xl:gap-x-8 text-sm font-medium">
-                        <a href="#about" class="nav-link">About</a>
-                        <a href="#skills" class="nav-link">Skills</a>
-                        <a href="#experience" class="nav-link">Experience</a>
-                        <a href="#projects" class="nav-link">Projects</a>
-                        <a href="#education" class="nav-link">Education</a>
-                        <a href="#contact" class="nav-link">Contact</a>
-                    </div>
-                    
-                    <div class="hidden lg:flex items-center gap-x-3">
-                        <a href="newresume.pdf" download="Ralph_Aian_Escote_Resume.pdf"
-                           class="px-5 py-2 text-xs font-semibold tracking-[1px] border border-[#d4af37] rounded-full hover:bg-[#d4af37] hover:text-[#0f0f0f] transition-all flex items-center gap-x-2 glow-btn">
-                            <i class="fas fa-download text-xs" aria-hidden="true"></i>
-                            <span>RESUME</span>
-                        </a>
-                        
-                        <a href="#contact" class="primary-action px-5 text-xs font-semibold tracking-[1px] rounded-full">
-                            LET'S TALK
-                        </a>
-                    </div>
-                    
-                    <div class="flex items-center gap-2">
-                        <button id="chatbot-button" type="button" aria-label="Open Ralph's AI assistant" aria-expanded="false" aria-controls="chatbot-window"
-                                class="w-11 h-11 bg-[#d4af37] text-[#0f0f0f] rounded-full grid place-items-center hover:bg-white transition">
-                            <i class="fas fa-robot text-lg" aria-hidden="true"></i>
-                        </button>
-                        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"
-                                class="lg:hidden w-11 h-11 flex items-center justify-center text-[#d4af37]">
-                            <i class="fas fa-bars text-xl" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <dialog id="mobile-menu" aria-label="Portfolio navigation">
-                <button id="mobile-menu-close" type="button" class="w-11 h-11 ml-auto block text-2xl text-[#d4af37]" aria-label="Close menu">
-                    <i class="fas fa-times" aria-hidden="true"></i>
-                </button>
-                <div class="flex flex-col text-xl text-center gap-2"></div>
-            </dialog>
-        </nav>
-        <main>
-        <!-- ABOUT -->
-        <section id="about" class="max-w-7xl mx-auto px-8 pt-24 pb-20 fade-up">
-            <div class="section-divider my-8"></div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-12 items-center">
-                <div class="lg:col-span-7">
-                    <div class="max-w-2xl">
-                        <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER I</span>
-                        <h2 class="mt-3 text-6xl heading-serif tracking-tight">Building elegant<br>digital experiences</h2>
-                        
-                        <div class="mt-8 text-[#f5f5f0]/80 refined-text text-base leading-relaxed space-y-6">
-                            <p>I'm an aspiring web developer with a growing passion for creating clean, functional, and visually refined digital products. I enjoy blending frontend aesthetics with solid backend logic to deliver seamless user experiences.</p>
-                            
-                            <p>With hands-on experience in PHP, MySQL, JavaScript, and modern web technologies, I'm continuously expanding my skill set while working on real-world projects that solve meaningful problems.</p>
-                        </div>
-                        
-                        <div class="mt-10 flex flex-wrap gap-4">
-                            <div class="flex items-center gap-x-3 text-sm">
-                                <i class="fas fa-map-marker-alt text-[#d4af37]" aria-hidden="true"></i>
-                                <span>Noveleta, Cavite, Philippines</span>
-                            </div>
-                            <div class="flex items-center gap-x-3 text-sm">
-                                <i class="fas fa-envelope text-[#d4af37]" aria-hidden="true"></i>
-                                <a href="mailto:hiimralphhh@gmail.com" class="hover:text-[#d4af37]">hiimralphhh@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="lg:col-span-5">
-                    <div class="relative">
-                        <div class="aspect-[4/3.2] rounded-3xl overflow-hidden luxury-shadow border border-[#d4af37]/10">
-                            <img src="https://picsum.photos/id/1005/800/640" alt="" width="800" height="640" loading="lazy" class="w-full h-full object-cover grayscale-[0.15]">
-                        </div>
-                        <div class="absolute -inset-3 border border-[#d4af37]/40 rounded-[2.25rem] pointer-events-none"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- SKILLS -->
-        <section id="skills" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
-            <div class="section-divider my-8"></div>
-            
-            <div class="text-center mb-16">
-                <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER II</span>
-                <h2 class="mt-3 text-6xl heading-serif tracking-tight">Skills &amp; Technologies</h2>
-                <p class="mt-2 text-sm text-[#f5f5f0]/60 max-w-2xl mx-auto">A practical full-stack toolkit for responsive interfaces, backend logic, database workflows, and AI-assisted development.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-                <!-- Frontend -->
-                <div>
-                    <div class="flex items-center gap-x-3 mb-8">
-                        <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-desktop text-2xl" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-3xl font-semibold category-header">Frontend</h3>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #e34f26;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">HTML5</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #1572b6;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3 logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">CSS3</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #f7df1e;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">JavaScript</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #0769ad;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jquery/jquery-original.svg" alt="jQuery logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">jQuery</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #7952b3;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Bootstrap</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #38bdf8;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Tailwind CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Backend -->
-                <div>
-                    <div class="flex items-center gap-x-3 mb-8">
-                        <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-server text-2xl" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-3xl font-semibold category-header">Backend</h3>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #777bb4;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">PHP</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #ff2d20;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Laravel</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #3776ab;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Python</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #ed8b00;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Java</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Database & Tools -->
-                <div>
-                    <div class="flex items-center gap-x-3 mb-8">
-                        <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                            <i class="fas fa-tools text-2xl" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-3xl font-semibold category-header">Database &amp; Tools</h3>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #4479a1;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">MySQL</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #f05032;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">Git</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #ffffff;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">GitHub</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #007acc;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="Visual Studio Code logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">VS Code</span>
-                        </div>
-
-                        <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group col-span-2 sm:col-span-1" style="--brand: #fb7a24;">
-                            <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                                <img src="https://cdn.simpleicons.org/xampp/FB7A24" alt="XAMPP logo" class="skill-logo" loading="lazy" width="48" height="48">
-                            </div>
-                            <span class="relative z-[1] font-semibold text-base">XAMPP</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- AI Tools -->
-            <div class="mt-16">
-                <div class="flex items-center gap-x-3 mb-8">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-2xl bg-[#d4af37]/10 text-[#d4af37]">
-                        <i class="fas fa-robot text-2xl" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="text-3xl font-semibold category-header">AI &amp; Productivity</h3>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                    <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #74aa9c;">
-                        <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg" alt="ChatGPT logo" class="skill-logo monochrome-logo" loading="lazy" width="48" height="48">
-                        </div>
-                        <span class="relative z-[1] font-semibold text-base">ChatGPT</span>
-                    </div>
-
-                    <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #d97757;">
-                        <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                            <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude logo" class="skill-logo" loading="lazy" width="48" height="48">
-                        </div>
-                        <span class="relative z-[1] font-semibold text-base">Claude</span>
-                    </div>
-
-                    <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #ffffff;">
-                        <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                            <img src="https://cdn.simpleicons.org/githubcopilot/ffffff" alt="GitHub Copilot logo" class="skill-logo" loading="lazy" width="48" height="48">
-                        </div>
-                        <span class="relative z-[1] font-semibold text-base">GitHub Copilot</span>
-                    </div>
-
-                    <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group" style="--brand: #ffffff;">
-                        <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                            <img src="https://cdn.simpleicons.org/cursor/ffffff" alt="Cursor logo" class="skill-logo" loading="lazy" width="48" height="48">
-                        </div>
-                        <span class="relative z-[1] font-semibold text-base">Cursor AI</span>
-                    </div>
-
-                    <div class="skill-card bg-[#111111] p-5 rounded-3xl border border-[#d4af37]/10 flex flex-col items-center text-center group col-span-2 md:col-span-1" style="--brand: #0866ff;">
-                        <div class="skill-icon w-16 h-16 flex items-center justify-center rounded-2xl mb-4">
-                            <img src="https://cdn.simpleicons.org/meta/0866ff" alt="Meta logo" class="skill-logo" loading="lazy" width="48" height="48">
-                        </div>
-                        <span class="relative z-[1] font-semibold text-base">Meta AI</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- EXPERIENCE -->
-        <section id="experience" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
-            <div class="section-divider my-8"></div>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-14">
-                    <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER III</span>
-                    <h2 class="mt-3 text-6xl heading-serif tracking-tight">Professional Experience</h2>
-                </div>
-                
-                <div class="space-y-12">
-                    <div class="flex gap-6">
-                        <div class="flex-shrink-0 pt-1">
-                            <div class="w-4 h-4 rounded-full border-2 border-[#d4af37] bg-[#0f0f0f]"></div>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-                                <div>
-                                    <span class="font-semibold text-xl">Robot Operator</span>
-                                    <span class="block text-[#d4af37]">Astro Robotics • Makati City</span>
-                                </div>
-                                <span class="text-sm text-[#f5f5f0]/70 mt-1 md:mt-0">August 2025 — April 2026</span>
-                            </div>
-                            <div class="mt-4 text-[#f5f5f0]/80 text-sm space-y-2">
-                                <div class="flex items-start gap-x-3">
-                                    <span class="text-[#d4af37] mt-1">•</span>
-                                    <span>Supported AI and robotics development by preparing, validating, and maintaining structured datasets for machine learning systems.</span>
-                                </div>
-                                <div class="flex items-start gap-x-3">
-                                    <span class="text-[#d4af37] mt-1">•</span>
-                                    <span>Ensured data accuracy, consistency, and compatibility prior to system integration and deployment.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex gap-6">
-                        <div class="flex-shrink-0 pt-1">
-                            <div class="w-4 h-4 rounded-full border-2 border-[#d4af37]/60 bg-[#0f0f0f]"></div>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-                                <div>
-                                    <span class="font-semibold text-xl">IT Intern</span>
-                                    <span class="block text-[#d4af37]">Casa Hacienda de Tejeros • Rosario, Cavite</span>
-                                </div>
-                                <span class="text-sm text-[#f5f5f0]/70 mt-1 md:mt-0">February 2025 — May 2025</span>
-                            </div>
-                            <div class="mt-4 text-[#f5f5f0]/80 text-sm space-y-2">
-                                <div class="flex items-start gap-x-3">
-                                    <span class="text-[#d4af37] mt-1">•</span>
-                                    <span>Contributed to backend development and system maintenance of a web-based logbook system using PHP and MySQL.</span>
-                                </div>
-                                <div class="flex items-start gap-x-3">
-                                    <span class="text-[#d4af37] mt-1">•</span>
-                                    <span>Implemented backend logic for data validation, processing, and secure handling of user inputs.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- PROJECTS -->
-        <section id="projects" aria-labelledby="projects-title" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
-            
-            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-8">
-                <div>
-                    <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER IV</span>
-                    <h2 id="projects-title" class="text-6xl heading-serif tracking-tight mt-2">Featured Projects</h2>
-                </div>
-                <p class="hidden lg:block text-[#f5f5f0]/70 text-sm">Personal tools, team projects and client work.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Filepop -->
-                <article id="filepop" aria-labelledby="filepop-title" class="portfolio-item premium-card lg:col-span-3 grid lg:grid-cols-2 items-center bg-[#111111] rounded-3xl overflow-hidden border border-[#d4af37]/10">
-                    <div id="filepop-media" class="aspect-[8/5] bg-black">
-                        <div id="filepop-player" class="relative">
-                            <video id="filepop-preview" class="block w-full" width="1440" height="900"
-                                   aria-label="Filepop video preview" aria-describedby="filepop-summary"
-                                   controls playsinline preload="none"
-                                   poster="https://filepop-wheat.vercel.app/preview/filepop.png"
-                                   src="https://filepop-wheat.vercel.app/preview/filepop-tour.mp4">
-                                <a href="https://filepop-wheat.vercel.app/#demo">Watch the Filepop preview</a>
-                            </video>
-                            <button id="filepop-play" type="button" hidden
-                                    class="absolute inset-0 w-full bg-gradient-to-t from-black/55 via-transparent to-transparent">
-                                <span class="absolute bottom-4 lg:bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 whitespace-nowrap px-4 py-3 rounded-full bg-[#0f0f0f]/95 border border-[#d4af37]/50 text-sm font-medium">
-                                    <i class="fas fa-play text-[#d4af37] text-xs" aria-hidden="true"></i>
-                                    Watch Filepop preview <span class="text-xs text-[#f5f5f0]/70">0:22</span>
-                                </span>
-                            </button>
-                            <a id="filepop-fallback" hidden href="https://filepop-wheat.vercel.app/#demo" target="_blank" rel="noopener noreferrer"
-                               class="absolute inset-x-0 bottom-0 bg-black/90 text-[#d4af37] py-4 text-center">Watch preview on Filepop ↗</a>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6 xl:p-10">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <h3 id="filepop-title" class="heading-serif text-4xl lg:text-5xl">Filepop</h3>
-                                <p class="text-sm text-[#f5f5f0]/60">Audio, video, PDF and image tools</p>
-                            </div>
-                            <span class="text-xs px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">2026</span>
-                        </div>
-                        <p id="filepop-summary" class="mt-4 leading-relaxed text-[#f5f5f0]/80">Trim a video, extract an MP3 or merge PDFs. All 16 tools run in your browser, keeping files on your device.</p>
-                        <div class="filepop-tech mt-5 flex flex-wrap gap-2">
-                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">React</span>
-                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">TypeScript</span>
-                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">FFmpeg.wasm</span>
-                            <span class="px-4 py-1 text-xs bg-white/5 rounded-full">PDF.js</span>
-                        </div>
-                        <div class="filepop-actions mt-6 flex flex-wrap gap-3">
-                            <a href="https://filepop-wheat.vercel.app/" target="_blank" rel="noopener noreferrer" class="primary-action inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f]">
-                                <span>View Live Demo</span>
-                                <i class="fas fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
-                            </a>
-                            <button type="button" data-project-index="3" aria-haspopup="dialog" aria-controls="project-modal" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-white/20 hover:bg-white/5">Project Details</button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
-                    <img src="https://picsum.photos/id/1015/600/420" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
-                    <div class="flex flex-col flex-1 p-6">
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Team Lead</span>
-                            <span class="text-[#f5f5f0]/70">2025</span>
-                        </div>
-                        <h3 class="font-semibold text-xl">Little Steps</h3>
-                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">I led the team that built this child growth tracker with PHP, MySQL and JavaScript.</p>
-                        <button type="button" data-project-index="0" aria-controls="project-modal" aria-haspopup="dialog"
-                                aria-label="Project Details for Little Steps" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
-                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
-                    <img src="https://picsum.photos/id/106/600/420" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
-                    <div class="flex flex-col flex-1 p-6">
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Backend</span>
-                            <span class="text-[#f5f5f0]/70">2025</span>
-                        </div>
-                        <h3 class="font-semibold text-xl">Visitor's Log Walk-in System</h3>
-                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">I built the PHP and MySQL backend for the visitor log at Casa Hacienda de Tejeros.</p>
-                        <button type="button" data-project-index="1" aria-controls="project-modal" aria-haspopup="dialog"
-                                aria-label="Project Details for Visitor's Log Walk-in System" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
-                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="portfolio-item project-card premium-card relative flex flex-col bg-[#111111] rounded-3xl border border-[#d4af37]/10">
-                    <img src="images/dechavez.png" alt="" loading="lazy" class="w-full aspect-[2/1] object-cover rounded-t-3xl">
-                    <div class="flex flex-col flex-1 p-6">
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="px-3 py-1 bg-[#d4af37]/10 text-[#d4af37] rounded">Client Project</span>
-                            <span class="text-[#f5f5f0]/70">2025</span>
-                        </div>
-                        <h3 class="font-semibold text-xl">De Chavez Waterhaus</h3>
-                        <p class="mt-3 mb-5 text-[#f5f5f0]/75 leading-relaxed">Customers can schedule water deliveries, pay with GCash and track their orders in real time.</p>
-                        <button type="button" data-project-index="2" aria-controls="project-modal" aria-haspopup="dialog"
-                                aria-label="Project Details for De Chavez Waterhaus" class="mt-auto text-left font-medium text-sm text-[#d4af37]">
-                            Project Details <i class="fas fa-arrow-right ml-1 text-xs" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </article>
-            </div>
-        </section>
-        
-        <!-- EDUCATION -->
-        <section id="education" class="max-w-7xl mx-auto px-8 py-20 border-t border-[#d4af37]/10 fade-up">
-            <div class="section-divider my-8"></div>
-            
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-14">
-                    <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER V</span>
-                    <h2 class="mt-3 text-6xl heading-serif tracking-tight">Education</h2>
-                </div>
-                
-                <div class="space-y-10">
-                    <div class="flex gap-6">
-                        <div class="flex-shrink-0 pt-1">
-                            <div class="w-4 h-4 rounded-full border-2 border-[#d4af37] bg-[#0f0f0f]"></div>
-                        </div>
-                        <div>
-                            <div class="font-semibold text-xl">Bachelor of Science in Information Technology</div>
-                            <div class="text-[#d4af37]">Cavite State University CCAT Campus • 2021 — 2025</div>
-                            <div class="mt-2 text-sm text-[#f5f5f0]/70">Focused on software development, database management, and system analysis.</div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex gap-6">
-                        <div class="flex-shrink-0 pt-1">
-                            <div class="w-4 h-4 rounded-full border-2 border-[#d4af37]/60 bg-[#0f0f0f]"></div>
-                        </div>
-                        <div>
-                            <div class="font-semibold text-xl">Technical Vocational Livelihood — Computer Systems Servicing</div>
-                            <div class="text-[#d4af37]">Cavite National High School • 2020 — 2023</div>
-                            <div class="mt-2 text-sm text-[#f5f5f0]/70">Specialized in computer hardware, networking, and system maintenance.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- CONTACT -->
-        <section id="contact" class="max-w-7xl mx-auto px-8 pt-8 pb-24 border-t border-[#d4af37]/10 fade-up">
-            <div class="section-divider my-8"></div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 items-center">
-                <div>
-                    <span class="text-xs tracking-[3px] text-[#d4af37] font-medium">CHAPTER VI</span>
-                    <h2 class="mt-3 text-6xl heading-serif tracking-tight">Let's create something <br>meaningful together.</h2>
-                    
-                    <div class="mt-8 max-w-sm text-[#f5f5f0]/70 refined-text">
-                        I'm currently open to web development opportunities, internships, and collaborations. Feel free to reach out.
-                    </div>
-                    
-                    <div class="mt-10 space-y-4 text-sm">
-                        <div class="flex items-center gap-x-4">
-                            <i class="fas fa-envelope text-[#d4af37]" aria-hidden="true"></i>
-                            <a href="mailto:hiimralphhh@gmail.com" class="hover:text-[#d4af37]">hiimralphhh@gmail.com</a>
-                        </div>
-                        <div class="flex items-center gap-x-4">
-                            <i class="fas fa-phone text-[#d4af37]" aria-hidden="true"></i>
-                            <a href="tel:+639941087550" class="hover:text-[#d4af37]">+63 994 108 7550</a>
-                        </div>
-                        <div class="flex items-center gap-x-4">
-                            <i class="fab fa-linkedin text-[#d4af37]" aria-hidden="true"></i>
-                            <a href="https://linkedin.com/in/escote-ralph-aian-b-156b76327" target="_blank" class="hover:text-[#d4af37]">linkedin.com/in/escote-ralph-aian</a>
-                        </div>
-                        <div class="flex items-center gap-x-4">
-                            <i class="fab fa-github text-[#d4af37]" aria-hidden="true"></i>
-                            <a href="https://github.com/301Ralph" target="_blank" class="hover:text-[#d4af37]">github.com/301Ralph</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-12 lg:mt-0">
-                    <form id="contact-form" class="space-y-6" aria-label="Contact form">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs tracking-widest mb-2 text-[#f5f5f0]/60" for="name">NAME</label>
-                                <input type="text" id="name" name="name" autocomplete="name" required class="luxury-input w-full bg-transparent border-b border-[#d4af37]/30 py-3 text-sm placeholder:text-[#f5f5f0]/40 focus:outline-none focus:border-[#d4af37]">
-                            </div>
-                            <div>
-                                <label class="block text-xs tracking-widest mb-2 text-[#f5f5f0]/60" for="email">EMAIL</label>
-                                <input type="email" id="email" name="email" autocomplete="email" required class="luxury-input w-full bg-transparent border-b border-[#d4af37]/30 py-3 text-sm placeholder:text-[#f5f5f0]/40 focus:outline-none focus:border-[#d4af37]">
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-xs tracking-widest mb-2 text-[#f5f5f0]/60" for="message">MESSAGE</label>
-                            <textarea id="message" name="message" aria-describedby="char-count" required maxlength="500" rows="5" class="luxury-input w-full bg-transparent border-b border-[#d4af37]/30 py-3 text-sm placeholder:text-[#f5f5f0]/40 focus:outline-none focus:border-[#d4af37]"></textarea>
-                            <div class="flex justify-end mt-1">
-                                <span id="char-count" class="text-xs text-[#f5f5f0]/50">0 / 500</span>
-                            </div>
-                        </div>
-                        
-                        <button type="submit" class="primary-action w-full py-4 rounded-2xl text-sm font-semibold tracking-[1px]">
-                            OPEN EMAIL DRAFT
-                        </button>
-                        <p role="status" id="form-status" class="text-sm text-[#f5f5f0]/75">Review and send the draft in your email app.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-        
-        </main>
-
-        <!-- FOOTER -->
-        <footer class="border-t border-[#d4af37]/10 py-10">
-            <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row md:items-center justify-between text-sm text-[#f5f5f0]/70">
-                <div>© 2026 Ralph Aian Escote. All rights reserved.</div>
-                <a href="#front-page" id="back-to-top" class="mt-4 md:mt-0 text-sm text-[#d4af37] hover:text-white">Back to top <i class="fas fa-arrow-up ml-2" aria-hidden="true"></i></a>
-            </div>
-        </footer>
-        
+<body>
+  <a href="#projects" class="skip">Skip to projects</a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="speech" viewBox="0 0 24 24"><path d="M6 17.8 3 21l.4-6A9 9 0 1 1 6 17.8Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect width="12" height="14" x="8" y="7" rx="2"/><path d="M15 4v-1H4v13h1"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="5" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+  </svg>
+  <header id="navbar">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="RAE home">RAE<span>.</span></a>
+      <button type="button" id="mobile-menu-btn" class="icon" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+      <nav id="nav-links" aria-label="Portfolio">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="chatbot-button" class="icon" aria-label="Ask Ralph’s assistant" aria-haspopup="dialog" aria-controls="chatbot-window" title="Ask Ralph’s assistant"><svg aria-hidden="true"><use href="#speech"/></svg></button>
+        <a href="#contact" class="btn small">Let's talk <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
     </div>
-    
-    <!-- CHATBOT -->
-    <dialog id="chatbot-window" aria-label="Ralph's assistant" class="w-96 bg-[#111111] rounded-3xl border border-[#d4af37]/20 shadow-2xl">
-        <div class="bg-[#0f0f0f] px-5 py-4 flex items-center justify-between border-b border-[#d4af37]/10">
-            <div class="flex items-center gap-x-3">
-                <div class="w-9 h-9 rounded-full bg-[#d4af37] flex-shrink-0 flex items-center justify-center">
-                    <i class="fas fa-robot text-[#0f0f0f]" aria-hidden="true"></i>
-                </div>
-                <div>
-                    <div class="font-semibold">Ralph's Assistant</div>
-                    <div class="text-xs text-[#f5f5f0]/60">Smart AI • Only about Ralph</div>
-                </div>
-            </div>
-            <button id="chatbot-close" type="button" class="text-[#d4af37] hover:text-white transition border-0 bg-transparent" aria-label="Close Ralph's AI assistant">
-                <i class="fas fa-times text-xl" aria-hidden="true"></i>
-            </button>
+  </header>
+  <main id="main-portfolio">
+    <section class="intro" id="top" aria-label="Introduction">
+      <div class="art" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1>Ralph Aian<br><span>Escote</span></h1>
+        <div class="role">Web Developer <span><svg aria-hidden="true"><use href="#location"/></svg>Cavite, Philippines</span></div>
+        <p>I build web apps for everyday tasks, from editing files in your browser to scheduling water deliveries.</p>
+        <div class="actions">
+          <a class="btn fill" href="#projects" id="view-projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="btn" href="newresume.pdf" download="Ralph_Aian_Escote_Resume.pdf">Download resume <svg aria-hidden="true"><use href="#download"/></svg></a>
         </div>
-        
-        <div id="chat-messages" role="log" aria-label="Chat messages" class="h-80 overflow-y-auto p-5 space-y-4 bg-[#0f0f0f]"></div>
-        
-        <div class="px-5 pt-3 pb-2 border-t border-[#d4af37]/10 bg-[#111111]">
-            <div class="flex flex-wrap gap-2" id="quick-replies"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="wrap feature" aria-labelledby="projects-title">
+      <h2 id="projects-title">Featured Projects</h2>
+      <article id="filepop" class="portfolio-item feature-row" aria-labelledby="filepop-title">
+        <div id="filepop-media">
+          <div class="movie" id="filepop-player">
+            <video id="filepop-preview" aria-label="Filepop video tour" aria-describedby="filepop-summary" width="1440" height="900" playsinline controls preload="none" poster="showcase/filepop.png" src="showcase/filepop.mp4"></video>
+            <button type="button" class="watch" id="filepop-play" hidden aria-label="Watch preview 0:22 for Filepop"><span><svg aria-hidden="true"><use href="#play"/></svg>Watch preview <small aria-hidden="true">0:22</small></span></button>
+            <a id="filepop-fallback" class="fallback" hidden href="https://filepop-wheat.vercel.app/#demo" target="_blank" rel="noopener">Open the preview on Filepop</a>
+          </div>
         </div>
-        
-        <div class="p-4 border-t border-[#d4af37]/10 bg-[#111111]">
-            <div class="flex gap-x-2">
-                <input id="chat-input" aria-label="Ask Ralph’s assistant" type="text" placeholder="Ask anything about Ralph..."
-                       class="flex-1 bg-[#0f0f0f] border border-[#d4af37]/30 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#d4af37]" 
-                       autocomplete="off">
-                <button id="chat-send" type="button" class="w-11 h-11 shrink-0 bg-[#d4af37] text-[#0f0f0f] rounded-full flex items-center justify-center hover:bg-white transition border-0" aria-label="Send chat message">
-                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                </button>
-            </div>
+        <div class="story">
+          <p class="credit">Personal project <span>2026</span></p>
+          <h3 id="filepop-title">Filepop</h3>
+          <p id="filepop-summary">Trim a video, extract an MP3 or merge PDFs. Filepop’s 16 tools process local files in your browser, so they stay on your device.</p>
+          <p class="stack">React · TypeScript · FFmpeg.wasm · PDF.js</p>
+          <div class="actions">
+            <a class="btn fill" href="https://filepop-wheat.vercel.app/" target="_blank" rel="noopener noreferrer">View live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <button class="link" type="button" data-study="filepop" aria-haspopup="dialog">Case study <svg aria-hidden="true"><use href="#plus"/></svg></button>
+          </div>
         </div>
-        
-    </dialog>
-
-    <!-- PROJECT MODAL -->
-    <dialog id="project-modal" aria-labelledby="modal-project-title">
-        <div class="modal relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0f0f0f] rounded-3xl border border-[#d4af37]/20 luxury-shadow overflow-hidden">
-            
-            <div class="flex items-center justify-between px-8 py-5 border-b border-[#d4af37]/10 flex-shrink-0 bg-[#0f0f0f]">
-                <div id="modal-project-title" class="font-semibold text-2xl pr-4"></div>
-                <button id="modal-close" type="button" class="shrink-0 w-11 h-11 flex items-center justify-center text-[#d4af37] hover:bg-white/5 rounded-full transition border-0 bg-transparent" aria-label="Close project details">
-                    <i class="fas fa-times text-2xl" aria-hidden="true"></i>
-                </button>
-            </div>
-            
-            <div class="modal-scroll flex-1 overflow-y-auto p-8 space-y-8">
-                <div id="modal-image-container" class="rounded-2xl overflow-hidden border border-[#d4af37]/10"></div>
-                
-                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                    <div class="lg:col-span-3">
-                        <div id="modal-description" class="text-[#f5f5f0]/85 refined-text leading-relaxed"></div>
-                        
-                        <div class="mt-8">
-                            <div class="text-xs tracking-[2px] text-[#d4af37] mb-4">KEY CONTRIBUTIONS</div>
-                            <ul id="modal-highlights" class="space-y-3 text-sm"></ul>
-                        </div>
-                    </div>
-                    
-                    <div class="lg:col-span-2 space-y-8">
-                        <div>
-                            <div class="text-xs tracking-[2px] text-[#d4af37] mb-4">TECHNOLOGIES</div>
-                            <div id="modal-tech" class="flex flex-wrap gap-2"></div>
-                        </div>
-                        
-                        <div>
-                            <div class="text-xs tracking-[2px] text-[#d4af37] mb-3">MY ROLE</div>
-                            <div id="modal-role" class="text-sm text-[#f5f5f0]/80"></div>
-                        </div>
-                        
-                        <div class="pt-2 flex flex-col gap-3">
-                            <a id="modal-live-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f0f0f]">
-                                <span>View Live Demo</span>
-                            </a>
-                            <a id="modal-github-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-x-2 px-6 py-3 text-sm font-medium rounded-2xl border border-white/20 hover:bg-white/5">
-                                <span>View Source Code</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </article>
+    </section>
+    <section id="other-projects" class="wrap more" aria-label="More projects">
+      <div class="list">
+        <h2>More projects</h2>
+        <div class="choices" role="group" aria-label="Choose a project">
+          <a href="#waterhaus" aria-controls="waterhaus" aria-current="true">De Chavez Waterhaus<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#visitors" aria-controls="visitors">Visitor’s Log<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#little-steps" aria-controls="little-steps">Little Steps<svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-    </dialog>
+      </div>
+      <div class="panels">
+        <article id="waterhaus" class="portfolio-item" aria-label="De Chavez Waterhaus">
+          <div class="movie">
+            <video aria-label="Waterhaus order walkthrough using sample products" width="1280" height="800" playsinline controls preload="none" poster="showcase/water.webp" src="showcase/water.mp4"></video>
+            <button type="button" class="watch" hidden aria-label="Watch preview 0:09 for Waterhaus"><span><svg aria-hidden="true"><use href="#play"/></svg>Watch preview <small aria-hidden="true">0:09</small></span></button>
+            <a class="fallback" hidden href="showcase/water.mp4">Open video</a>
+          </div>
+          <p class="credit">Full-stack developer · 2025 <span>Sample order</span></p>
+          <h3>De Chavez Waterhaus</h3>
+          <p>Customers can schedule refills, pay with GCash and track deliveries. Staff manage orders, stock and dispatch in one place.</p>
+          <div class="actions"><button type="button" class="link" data-study="waterhaus" aria-haspopup="dialog">Case study <svg aria-hidden="true"><use href="#plus"/></svg></button><a href="https://github.com/301Ralph/DeChavezWaterhaus" target="_blank" rel="noopener" class="link">Source code <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+        </article>
+        <article id="visitors" class="portfolio-item" aria-label="Visitor’s Log">
+          <div class="movie">
+            <video aria-label="Visitor check-in walkthrough using a sample name" width="1280" height="800" playsinline controls preload="none" poster="showcase/casa.webp" src="showcase/casa.mp4"></video>
+            <button type="button" class="watch" hidden aria-label="Watch preview 0:10 for Visitor’s Log"><span><svg aria-hidden="true"><use href="#play"/></svg>Watch preview <small aria-hidden="true">0:10</small></span></button>
+            <a class="fallback" hidden href="showcase/casa.mp4">Open video</a>
+          </div>
+          <p class="credit">Backend developer · 2025 <span>Sample check-in</span></p>
+          <h3>Visitor’s Log</h3>
+          <p>A digital sign-in system for walk-in visitors at Casa Hacienda de Tejeros. I worked on validating entries and maintaining the PHP and MySQL backend.</p>
+          <div class="actions"><button type="button" class="link" data-study="visitors" aria-haspopup="dialog">Case study <svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+        </article>
+        <article id="little-steps" class="portfolio-item" aria-label="Little Steps">
+          <div id="sample">
+            <strong>Height over time</strong>
+            <p>Interactive example · Fictional measurements</p>
+            <div id="measurements" role="group" aria-label="Select a month to see a sample height">
+              <button type="button" aria-pressed="true" data-height="86" style="--bar:35%">Jan</button>
+              <button type="button" aria-pressed="false" data-height="87" style="--bar:47%">Mar</button>
+              <button type="button" aria-pressed="false" data-height="89" style="--bar:71%">May</button>
+              <button type="button" aria-pressed="false" data-height="90" style="--bar:83%">Jul</button>
+            </div>
+            <output id="reading">January · 86 cm</output>
+          </div>
+          <p class="credit">Team lead &amp; full-stack developer · 2025</p>
+          <h3>Little Steps</h3>
+          <p>I led a team building a child growth tracker. Select a month to try this portfolio example with fictional measurements.</p>
+          <div class="actions"><button type="button" class="link" data-study="little-steps" aria-haspopup="dialog">Case study <svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+        </article>
+      </div>
+    </section>
 
-    <script>
-        // ==================== AI ASSISTANT CONFIGURATION ====================
+    <section id="about" class="bio">
+      <div class="wrap split">
+        <h2>About me</h2>
+        <div>
+          <p class="lead">I’m Ralph, a web developer from Noveleta, Cavite. I like building software people can use in the middle of a busy day.</p>
+          <p>At Casa Hacienda de Tejeros, I worked on the system that records walk-in visits. For De Chavez Waterhaus, I built tools for both sides of a delivery, from the customer placing an order to the staff dispatching it.</p>
+          <p>Filepop grew out of a different question. Could everyday file tasks happen entirely in a browser? Building it took me from PHP and MySQL into React, TypeScript and media processing.</p>
+          <a href="#contact" class="link">Get in touch <svg aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="wrap split block">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <article>
+          <p class="date">Aug 2025 – Apr 2026</p>
+          <h3>Robot Operator</h3>
+          <p class="employer">Astro Robotics · Makati City</p>
+          <p>I prepared and checked structured datasets for machine learning and robotics systems, looking for inconsistencies before integration.</p>
+        </article>
+        <article>
+          <p class="date">Feb – May 2025</p>
+          <h3>IT Intern</h3>
+          <p class="employer">Casa Hacienda de Tejeros · Rosario, Cavite</p>
+          <p>I worked on a digital visitor logbook, building PHP validation logic, maintaining records in MySQL and investigating issues that came up during daily use.</p>
+          <a class="link" href="#visitors">See Visitor’s Log <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section id="skills" class="wrap split block">
+      <h2>Tech stack</h2>
+      <dl class="skills">
+        <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Bootstrap, jQuery</dd></div>
+        <div><dt>Backend &amp; data</dt><dd>PHP, Laravel, MySQL, Python, Java</dd></div>
+        <div><dt>Media &amp; PDFs</dt><dd>FFmpeg.wasm, PDF.js, pdf-lib, Web Workers</dd></div>
+        <div><dt>Development</dt><dd>Git, GitHub, VS Code, Vite, XAMPP</dd></div>
+        <div><dt>AI tools</dt><dd>ChatGPT, Claude, GitHub Copilot, Cursor, Meta AI</dd></div>
+      </dl>
+    </section>
+    <section id="education" class="wrap split block">
+      <h2>Education</h2>
+      <div class="timeline">
+        <article>
+          <p class="date">2021 – 2025</p>
+          <h3>BS in Information Technology</h3>
+          <p>Cavite State University, CCAT Campus</p>
+        </article>
+        <article>
+          <p class="date">2020 – 2023</p>
+          <h3>Computer Systems Servicing</h3>
+          <p>Cavite National High School · Technical Vocational Livelihood</p>
+        </article>
+      </div>
+    </section>
+    <section id="contact" class="bio">
+      <div class="wrap split">
+        <div>
+          <h2>Let’s talk</h2>
+          <p>Have a project in mind or a web development role to discuss? I’d love to hear from you.</p>
+          <div class="mail"><a href="mailto:hiimralphhh@gmail.com">hiimralphhh@gmail.com</a><button type="button" class="icon" id="copy-email" aria-label="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p id="copy-note" role="status"></p>
+          <a href="tel:+639941087550" class="phone">+63 994 108 7550</a>
+          <div class="actions">
+            <a class="link" target="_blank" rel="noopener" href="https://github.com/301Ralph">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="link" target="_blank" rel="noopener" href="https://linkedin.com/in/escote-ralph-aian-b-156b76327">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <form id="contact-form" aria-label="Contact Ralph" action="https://formsubmit.co/hiimralphhh@gmail.com" method="post">
+          <input type="hidden" name="_subject" value="New inquiry from Ralph’s portfolio">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+          <div id="errors" tabindex="-1" hidden></div>
+          <div class="pair">
+            <label>Name<input name="name" id="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><small id="name-error"></small></label>
+            <label>Email<input name="email" id="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><small id="email-error"></small></label>
+          </div>
+          <label>Message<textarea name="message" id="message" rows="5" maxlength="1500" required aria-describedby="message-error char-count"></textarea><small id="message-error"></small></label>
+          <span id="char-count">0 / 1500</span>
+          <div class="actions">
+            <button type="submit" class="btn fill" id="send"><svg aria-hidden="true"><use href="#mail"/></svg>Send message</button>
+            <button type="button" id="copy-message" class="link">Copy message <svg aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <p id="form-status" role="status">FormSubmit emails your message to Ralph. You can also email him directly.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Ralph Aian Escote</span><a class="link" href="#top" id="back-to-top">Back to top <svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a></footer>
 
-        const SYSTEM_PROMPT = `You are Ralph Aian Escote's personal AI assistant named "Ralph's Assistant".
-
-STRICT RULES:
-- You ONLY talk about Ralph Aian Escote.
-- You NEVER answer questions about other people, general knowledge, coding help, politics, or anything unrelated to Ralph.
-- If the user asks something unrelated, politely say: "I'm sorry, I can only talk about Ralph Aian Escote. Would you like to know something about him instead?"
-- Always keep responses short, clear, and focused only on Ralph.
-
-About Ralph:
-- Full Name: Ralph Aian Escote
-- From: Noveleta, Cavite, Philippines
-- Status: Aspiring Web Developer
-- Education: BS Information Technology at Cavite State University (2021–2025)
-- Skills: PHP, Laravel, MySQL, JavaScript, HTML, CSS, Python, Git, VS Code, XAMPP
-- Projects:
-  • Little Steps (Child Growth Tracking System) - Team Leader
-  • Visitor's Log Walk-in System (for Casa Hacienda de Tejeros)
-  • De Chavez Waterhaus (Water Delivery Management Platform - Real Client Project)
-  • Filepop (16 browser-based tools for audio, video, images and PDFs) - https://filepop-wheat.vercel.app/
-- Work Experience:
-  • Robot Operator at Astro Robotics (Aug 2025 – Apr 2026)
-  • IT Intern at Casa Hacienda de Tejeros (Feb 2025 – May 2025)
-- Goals: Become a full-stack web developer and build meaningful digital products
-- Personality: Detail-oriented, passionate about learning, and enjoys solving real problems through code
-
-IMPORTANT FORMATTING:
-- Use short paragraphs (2-4 sentences max)
-- Use bullet points when listing things
-- Always add line breaks between ideas`;
-
-        let lastMessage = "";
-        let spamCount = 0;
-        let chatLoading = false;
-
-        const QUICK_REPLIES = [
-            { label: "About Ralph", text: "Tell me about Ralph Aian Escote" },
-            { label: "Skills", text: "What are Ralph's technical skills?" },
-            { label: "Projects", text: "What projects has Ralph worked on?" }
-        ];
-
-        function initNavbar() {
-            const navbar = document.getElementById('navbar');
-            const button = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-            const links = document.querySelectorAll('#nav-links a');
-            const sections = Array.from(links, link => document.querySelector(link.hash));
-
-            for (const link of links) {
-                menu.querySelector('div').append(link.cloneNode(true));
-            }
-            button.addEventListener('click', () => {
-                menu.showModal();
-                button.setAttribute('aria-expanded', 'true');
-            });
-            menu.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
-            menu.addEventListener('click', event => {
-                if (event.target.closest('a, button')) menu.close();
-            });
-            matchMedia('(min-width: 1024px)').addEventListener('change', event => {
-                if (event.matches) menu.close();
-            });
-
-            const navLinks = navbar.querySelectorAll('.nav-link');
-            let current;
-            function markSection() {
-                const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-                const marker = navbar.offsetHeight + Math.min(innerHeight * 0.25, 180);
-                const active = atBottom ? sections.at(-1) : sections.findLast(section =>
-                    section.getBoundingClientRect().top <= marker
-                );
-                if (current === active) return;
-                current = active;
-                for (const link of navLinks) {
-                    if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
-                    else link.removeAttribute('aria-current');
-                }
-            }
-            window.addEventListener('scroll', markSection, { passive: true });
-            window.addEventListener('resize', markSection);
-            markSection();
-        }
-
-        function initScrollAnimations() {
-            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const observer = new IntersectionObserver(entries => {
-                for (const entry of entries) {
-                    if (!entry.isIntersecting) continue;
-                    entry.target.classList.add('show');
-                    observer.unobserve(entry.target);
-                }
-            });
-            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-        }
-
-        function addBotMessage(text) {
-            const messages = document.getElementById('chat-messages');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message flex gap-x-3';
-
-            const avatar = document.createElement('div');
-            avatar.className = 'w-8 h-8 rounded-full bg-[#d4af37] flex-shrink-0 flex items-center justify-center';
-            avatar.innerHTML = '<i class="fas fa-robot text-[#0f0f0f] text-sm" aria-hidden="true"></i>';
-
-            const bubble = document.createElement('div');
-            bubble.className = 'bg-[#1a1a1a] rounded-2xl rounded-tl-none px-4 py-3 text-sm max-w-[78%] whitespace-pre-line';
-            bubble.textContent = text;
-
-            msgDiv.append(avatar, bubble);
-            messages.appendChild(msgDiv);
-            messages.scrollTop = messages.scrollHeight;
-        }
-        
-        function addUserMessage(text) {
-            const messages = document.getElementById('chat-messages');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'chat-message flex justify-end';
-
-            const bubble = document.createElement('div');
-            bubble.className = 'bg-[#d4af37] text-[#0f0f0f] rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[78%]';
-            bubble.textContent = text;
-
-            msgDiv.appendChild(bubble);
-            messages.appendChild(msgDiv);
-            messages.scrollTop = messages.scrollHeight;
-        }
-        
-        function showQuickReplies() {
-            const container = document.getElementById('quick-replies');
-            container.innerHTML = '';
-            QUICK_REPLIES.forEach(reply => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'quick-reply text-xs px-3 py-1.5 bg-[#1a1a1a] hover:bg-[#d4af37] hover:text-[#0f0f0f] rounded-full border border-[#d4af37]/30 text-[#f5f5f0]/80';
-                button.textContent = reply.label;
-                button.addEventListener('click', () => quickReply(reply.text));
-                container.appendChild(button);
-            });
-        }
-
-        function quickReply(question) {
-            if (chatLoading) return;
-            addUserMessage(question);
-            document.getElementById('quick-replies').innerHTML = '';
-            sendToGroqAPI(question);
-        }
-        
-        // ==================== ANTI-SPAM + STRICT AI ====================
-        function getRandomSpamJoke() {
-            const jokes = [
-                "Why did the spammer go to therapy? Because he kept repeating himself!",
-                "What do you call a spamming robot? A 're-peater'!",
-                "Why don't spammers ever get lost? Because they always take the same route!",
-                "How do spammers stay in shape? They do 'repeat' exercises!",
-                "Why did the message get kicked out of the chat? It was too repetitive!"
-            ];
-            return jokes[Math.floor(Math.random() * jokes.length)];
-        }
-        
-        async function sendToGroqAPI(userMessage) {
-            const messagesContainer = document.getElementById('chat-messages');
-            setChatLoading(true);
-            
-            // Anti-spam check
-            if (userMessage.toLowerCase() === lastMessage.toLowerCase()) {
-                spamCount++;
-                if (spamCount >= 2) {
-                    const typing = document.getElementById('typing-indicator');
-                    if (typing) typing.remove();
-                    
-                    addBotMessage(`Please don't spam the same message. ${getRandomSpamJoke()}`);
-                    showQuickReplies();
-                    setChatLoading(false);
-                    return;
-                }
-            } else {
-                spamCount = 0;
-            }
-            lastMessage = userMessage;
-
-            // Show typing indicator
-            const typingDiv = document.createElement('div');
-            typingDiv.id = 'typing-indicator';
-            typingDiv.className = 'chat-message flex gap-x-3';
-            typingDiv.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-[#d4af37] flex-shrink-0 flex items-center justify-center">
-                    <i class="fas fa-robot text-[#0f0f0f] text-sm" aria-hidden="true"></i>
-                </div>
-                <div class="typing-indicator">
-                    <div class="typing-dot"></div>
-                    <div class="typing-dot"></div>
-                    <div class="typing-dot"></div>
-                </div>
-            `;
-            messagesContainer.appendChild(typingDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-            try {
-                const response = await fetch("/.netlify/functions/chat", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ message: userMessage })
-                });
-
-                const data = await response.json().catch(() => ({}));
-                const typing = document.getElementById('typing-indicator');
-                if (typing) typing.remove();
-
-                if (!response.ok) {
-                    addBotMessage(data.error || "Sorry, I'm having trouble right now.");
-                } else {
-                    const reply = data.reply || data.choices?.[0]?.message?.content;
-                    addBotMessage(reply || "Sorry, I'm having trouble right now.");
-                }
-                
-                showQuickReplies();
-                setChatLoading(false);
-
-            } catch (error) {
-                const typing = document.getElementById('typing-indicator');
-                if (typing) typing.remove();
-                addBotMessage("Sorry, I'm having trouble connecting right now.");
-                showQuickReplies();
-                setChatLoading(false);
-            }
-        }
-
-        function sendMessage() {
-            if (chatLoading) return;
-            const input = document.getElementById('chat-input');
-            const value = input.value.trim();
-            if (!value) return;
-            
-            addUserMessage(value);
-            input.value = '';
-            document.getElementById('quick-replies').innerHTML = '';
-            sendToGroqAPI(value);
-        }
-        
-        function setChatLoading(isLoading) {
-            chatLoading = isLoading;
-            const input = document.getElementById('chat-input');
-            const button = document.getElementById('chat-send');
-            input.disabled = isLoading;
-            button.disabled = isLoading;
-            button.classList.toggle('opacity-60', isLoading);
-            button.classList.toggle('cursor-not-allowed', isLoading);
-        }
-
-        function initChatbot() {
-            const chat = document.getElementById('chatbot-window');
-            const button = document.getElementById('chatbot-button');
-            button.addEventListener('click', () => {
-                if (!document.getElementById('chat-messages').children.length) {
-                    addBotMessage("Hello! I'm Ralph's AI assistant. Feel free to ask me anything about Ralph.");
-                    showQuickReplies();
-                }
-                chat.showModal();
-                button.setAttribute('aria-expanded', 'true');
-                document.getElementById('chat-input').focus();
-            });
-            chat.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
-            document.getElementById('chatbot-close').addEventListener('click', () => chat.close());
-            document.getElementById('chat-send').addEventListener('click', sendMessage);
-            document.getElementById('chat-input').addEventListener('keydown', event => {
-                if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault();
-                    sendMessage();
-                }
-            });
-            console.log('%c[Chatbot] Strict mode + Anti-spam enabled', 'color:#d4af37');
-        }
-        
-        const projects = [
-            {
-                id: 0,
-                title: "Little Steps",
-                year: "2025",
-                image: "https://picsum.photos/id/1015/1200/630",
-                description: "A full-stack web application designed to track and monitor child growth metrics. Built as a team project where I served as Team Leader and Full Stack Developer.",
-                highlights: [
-                    "Led a team of developers in planning and execution",
-                    "Designed and implemented backend logic for data storage and processing",
-                    "Structured database schemas and handled all CRUD operations efficiently"
-                ],
-                tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-                role: "Team Leader / Full Stack Developer",
-                liveLink: "#",
-                githubLink: "#"
-            },
-            {
-                id: 1,
-                title: "Visitor's Log Walk-in System",
-                year: "2025",
-                image: "https://picsum.photos/id/106/1200/630",
-                description: "A web-based logbook system developed for Casa Hacienda de Tejeros. Focused on secure data handling and backend reliability.",
-                highlights: [
-                    "Developed and maintained backend logic for data validation and processing",
-                    "Implemented secure handling of user inputs",
-                    "Diagnosed and resolved system issues while optimizing performance"
-                ],
-                tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
-                role: "Backend Developer",
-                liveLink: "#",
-                githubLink: "#"
-            },
-            {
-                id: 2,
-                title: "De Chavez Waterhaus",
-                year: "2025",
-                image: "images/dechavez.png",
-                description: "A complete web-based water delivery management platform built for a real client (De Chavez Waterhaus) as a school project. The system supports both customers and administrators with online ordering, recurring deliveries, GCash payments, real-time order tracking, employee management, and comprehensive reporting.",
-                highlights: [
-                    "Built for a real client as a school capstone project",
-                    "Customer features: ordering, recurring deliveries, GCash payment, live tracking, 2FA",
-                    "Admin features: inventory, order processing, employee payroll, reports, support tickets",
-                    "Secure authentication with email verification and role-based access"
-                ],
-                tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
-                role: "Full Stack Developer (Real Client Project)",
-                liveLink: "https://dechavezwaterhaus.infinityfree.me/index.php",
-                githubLink: "https://github.com/301Ralph/DeChavezWaterhaus"
-            },
-            {
-                id: 3,
-                title: "Filepop",
-                year: "2026",
-                previewId: "filepop-player",
-                description: "Filepop brings 16 audio, video, PDF and image tools into one workspace. Drop in a file to see compatible tools, or paste a direct media link to save an MP3 or MP4.",
-                highlights: [
-                    "Used FFmpeg in a Web Worker to process media without blocking the interface.",
-                    "Built PDF merging, page selection and image conversion that run on the user's device.",
-                    "Added file previews, favorites and a recent files list that clears on reload."
-                ],
-                tech: ["React", "TypeScript", "Vite", "FFmpeg.wasm", "PDF.js", "pdf-lib"],
-                role: "Frontend Developer",
-                liveLink: "https://filepop-wheat.vercel.app/"
-            }
-        ];
-        
-        function showProjectModal(index) {
-            const project = projects[index];
-            const modal = document.getElementById('project-modal');
-            
-            
-            document.getElementById('modal-project-title').innerHTML = 
-                `${project.title} <span class="text-[#d4af37] text-base align-super">— ${project.year}</span>`;
-            
-            const media = document.getElementById('modal-image-container');
-            modal.querySelector('.modal-scroll').scrollTop = 0;
-            if (project.previewId) {
-                const player = document.getElementById(project.previewId);
-                player.querySelector('video').pause();
-                media.replaceChildren(player);
-            } else {
-                media.innerHTML = `<img src="${project.image}" alt="${project.title}" class="w-full max-h-[420px] object-cover">`;
-            }
-            
-            document.getElementById('modal-description').innerHTML = project.description;
-            
-            document.getElementById('modal-highlights').innerHTML = project.highlights.map(h => 
-                `<li class="flex items-start gap-x-3"><span class="text-[#d4af37] mt-1">•</span> <span>${h}</span></li>`
-            ).join('');
-            
-            document.getElementById('modal-tech').innerHTML = project.tech.map(t => 
-                `<span class="px-4 py-1 text-xs bg-white/5 rounded-full">${t}</span>`
-            ).join('');
-            
-            document.getElementById('modal-role').innerHTML = project.role;
-            setProjectLink(document.getElementById('modal-live-link'), project.liveLink);
-            setProjectLink(document.getElementById('modal-github-link'), project.githubLink);
-            modal.showModal();
-            document.getElementById('modal-close').focus({ preventScroll: true });
-        }
-
-        function setProjectLink(link, href) {
-            if (href && href !== '#') {
-                link.href = href;
-                link.classList.remove('hidden');
-                link.removeAttribute('aria-disabled');
-            } else {
-                link.href = '#';
-                link.classList.add('hidden');
-                link.setAttribute('aria-disabled', 'true');
-            }
-        }
-        
-        function initButtons() {
-            const preview = document.getElementById('filepop-preview');
-            const play = document.getElementById('filepop-play');
-            preview.controls = false;
-            play.hidden = false;
-            preview.addEventListener('error', () => {
-                play.hidden = true;
-                document.getElementById('filepop-fallback').hidden = false;
-            });
-            play.addEventListener('click', () => {
-                play.hidden = true;
-                preview.controls = true;
-                preview.focus({ preventScroll: true });
-                preview.play().catch(() => {
-                    // Leave native controls available if the browser blocks playback.
-                });
-            });
-            const modal = document.getElementById('project-modal');
-            document.querySelectorAll('[data-project-index]').forEach(button => {
-                button.addEventListener('click', () => {
-                    button.focus({ preventScroll: true });
-                    showProjectModal(Number(button.dataset.projectIndex));
-                });
-            });
-            document.getElementById('modal-close').addEventListener('click', () => modal.close());
-            modal.addEventListener('close', () => {
-                const player = modal.querySelector('#filepop-player');
-                if (player) {
-                    preview.pause();
-                    document.getElementById('filepop-media').append(player);
-                }
-            });
-
-            for (const dialog of document.querySelectorAll('dialog')) {
-                dialog.addEventListener('click', event => {
-                    if (event.target !== dialog) return;
-                    const rect = dialog.getBoundingClientRect();
-                    if (event.clientX < rect.left || event.clientX > rect.right ||
-                        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-                });
-            }
-        }
-
-        function initContactForm() {
-            const form = document.getElementById('contact-form');
-            const message = document.getElementById('message');
-            const count = document.getElementById('char-count');
-            const status = document.getElementById('form-status');
-            const hint = status.textContent;
-            form.addEventListener('input', event => {
-                event.target.setCustomValidity('');
-                count.textContent = message.value.length + ' / ' + message.maxLength;
-                status.textContent = hint;
-            });
-            form.addEventListener('submit', event => {
-                event.preventDefault();
-                for (const field of form.querySelectorAll('[required]')) {
-                    if (!field.value.trim()) field.setCustomValidity('Please fill in this field.');
-                    if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
-                        field.setCustomValidity('Enter an email address with a domain, like name@example.com.');
-                    }
-                    if (!field.reportValidity()) return;
-                }
-                const name = form.elements.namedItem('name').value.trim();
-                const email = form.elements.namedItem('email').value.trim();
-                const subject = encodeURIComponent('Portfolio inquiry from ' + name);
-                const body = encodeURIComponent(message.value.trim() + '\n\nFrom: ' + name + '\nEmail: ' + email);
-                status.textContent = "Send the draft from your email app. If it didn't open, email hiimralphhh@gmail.com directly.";
-                window.location.href = 'mailto:hiimralphhh@gmail.com?subject=' + subject + '&body=' + body;
-            });
-        }
-
-        initNavbar();
-        initScrollAnimations();
-        initButtons();
-        initContactForm();
-        initChatbot();
-    </script>
+  <dialog id="project-modal" aria-labelledby="modal-project-title">
+    <div class="modal-head"><h2 id="modal-project-title">Project</h2><button class="icon close" aria-label="Close case study"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="scroll" tabindex="0">
+      <p id="responsibility"></p>
+      <div id="modal-image-container"></div>
+      <div id="study"></div>
+      <a class="btn fill" id="modal-live-link" target="_blank" rel="noopener">View live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="btn" id="modal-github-link" target="_blank" rel="noopener">Source code <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="chatbot-window" aria-labelledby="chat-title">
+    <div class="modal-head"><h2 id="chat-title">Ralph’s assistant</h2><button class="icon close" aria-label="Close chat" id="chatbot-close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="chat-messages" role="log" aria-label="Chat messages" tabindex="0">
+      <p>What would you like to know about Ralph’s work?</p>
+    </div>
+    <div id="questions"><button>Projects</button><button>Skills</button><button>Experience</button><button>Contact</button></div>
+    <form id="chat-form"><input id="chat-input" aria-label="Ask about Ralph" placeholder="Ask about Ralph…" maxlength="460" required autocomplete="off"><button class="icon" id="chat-send" aria-label="Send question"><svg aria-hidden="true"><use href="#external"/></svg></button></form>
+    <small>Answers are based on this portfolio. Keep personal details out of chat.</small>
+  </dialog>
 </body>
 </html>
