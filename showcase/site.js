@@ -312,21 +312,23 @@ form.onsubmit=async event=>{
   };
   revealStatus();
   const progress=setTimeout(()=>{
-    statusLine.textContent='Still waiting for FormSubmit. You can copy your message while you wait.';
+    statusLine.textContent='Still sending. You can copy your message while you wait.';
     revealStatus();
   },9000);
   let problem='Delivery could not be confirmed.';
   try {
     const res=await fetch(form.action,{
       method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify(data),signal:AbortSignal.timeout(100000)
+      body:JSON.stringify(data),signal:AbortSignal.timeout(22000)
     });
-    if(res.status===429)problem='Please wait a few minutes before trying again.';
+    if(res.status===429)problem=Number(res.headers.get('Retry-After'))<=10
+      ?'Please wait ten seconds before trying again.'
+      :'Please wait a few minutes before trying again.';
     if(res.status===400)problem='Check your details and use no more than three links.';
     if(!res.ok||(await res.json()).success!==true)throw Error();
     form.reset();
     $('#char-count').textContent='0 / 1500';
-    statusLine.textContent='Thanks, FormSubmit accepted your message for Ralph.';
+    statusLine.textContent='Thanks! Your message was submitted.';
   } catch {
     statusLine.textContent=problem+' Your message is still here. ';
     const fallback=document.createElement('a');

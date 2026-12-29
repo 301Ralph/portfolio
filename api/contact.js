@@ -33,8 +33,8 @@ module.exports = async function contact(req, res) {
   if (!/^application\/json(?:;|$)/i.test(headers['content-type'] || '')) return respond(415);
   if (Number(headers['content-length']) > 12288) return respond(413);
 
-  const to = process.env.PORTFOLIO_CONTACT_TO?.trim();
-  if (!to || !emailPattern.test(to)) return respond(503);
+  const formId = process.env.PORTFOLIO_FORM_ID?.trim();
+  if (!formId || !/^[a-zA-Z0-9_-]+$/.test(formId)) return respond(503);
 
   const body = req.body;
   if (!body || typeof body !== 'object' || Array.isArray(body)) return respond(400);
@@ -59,22 +59,37 @@ module.exports = async function contact(req, res) {
     return respond(429);
   }
 
+  // Preserve names that don't fit Forminit's stricter sender-name format.
+  const sender = {email};
+  const blocks = [{type:'sender', properties:sender}];
+  if (/^[\p{L}\p{N} ._'-]+$/u.test(name)) sender.fullName = name;
+  else blocks.push({type:'text', name:'contactName', value:name});
+  blocks.push({type:'text', name:'message', value:message});
+
   try {
-    // Only trusted fields go upstream. Never expose the destination or provider response.
-    const result = await fetch('https://formsubmit.co/ajax/' + to, {
+    const result = await fetch('https://forminit.com/f/' + formId, {
       method:'POST',
-      headers:{Accept:'application/json', 'Content-Type':'application/json', Origin:site, Referer:site+'/'},
-      body:JSON.stringify({name, email, message, _subject:'New inquiry from Ralph’s portfolio', _url:site+'/'}),
+      headers:{Accept:'application/json', 'Content-Type':'application/json', Referer:site+'/'},
+      body:JSON.stringify({blocks}),
       redirect:'error',
-      signal:AbortSignal.timeout(90000)
+      signal:AbortSignal.timeout(15000)
     });
-    const data = result.ok && await result.json();
-    if (String(data?.success) === 'true' && !/activat|confirm your email/i.test(data.message || '')) {
-      return respond(200);
+    if (!result.ok) {
+      recent.delete(duplicate);
+      console.warn('Contact provider rejected submission', result.status);
+      if (result.status === 429) {
+        res.setHeader('Retry-After', '10');
+        return respond(429);
+      }
+      return respond(502);
     }
+    const data = await result.json();
+    if (data?.success === true) return respond(200);
     recent.delete(duplicate);
+    console.warn('Contact provider did not accept submission');
   } catch {
-    // Keep the duplicate guard on timeout, as the provider may still deliver.
+    // A timeout may still deliver. Keep the duplicate guard without logging personal data.
+    console.warn('Contact provider did not confirm submission');
   }
   return respond(502);
 };
