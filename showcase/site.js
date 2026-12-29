@@ -301,15 +301,18 @@ $('#copy-message').onclick=()=>{
 form.onsubmit=async event=>{
   event.preventDefault();
   if(send.disabled||!validate()||form.elements._honey.value)return;
-  const data=Object.fromEntries(new FormData(form));
+  const data=new FormData(form);
   fields.forEach(f=>f.readOnly=true);
   send.disabled=true;
   form.setAttribute('aria-busy','true');
   statusLine.textContent='Sending your message…';
+  const progress=setTimeout(()=>{
+    statusLine.textContent='Still waiting for FormSubmit. Your message is safe to copy while you wait.';
+  },9000);
   try {
     const res=await fetch('https://formsubmit.co/ajax/'+destination,{
-      method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},
-      body:JSON.stringify(data),signal:AbortSignal.timeout(16000)
+      method:'POST',headers:{Accept:'application/json'},
+      body:data,signal:AbortSignal.timeout(55000)
     });
     const result=await res.json();
     if(!res.ok||String(result.success)!=='true'||/activat|confirm your email/i.test(result.message||''))throw Error();
@@ -319,10 +322,11 @@ form.onsubmit=async event=>{
   } catch {
     statusLine.textContent='Delivery could not be confirmed. Your message is still here. ';
     const fallback=document.createElement('a');
-    fallback.href='mailto:'+destination+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(data.message+'\n\n'+data.name+'\n'+data.email);
+    fallback.href='mailto:'+destination+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email'));
     fallback.textContent='Send it by email instead';
     statusLine.append(fallback);
   } finally {
+    clearTimeout(progress);
     fields.forEach(f=>f.readOnly=false);
     send.disabled=false;
     form.removeAttribute('aria-busy');
