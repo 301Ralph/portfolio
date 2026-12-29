@@ -207,7 +207,7 @@ const quickAnswers={
   Projects:'Ralph built Filepop and De Chavez Waterhaus, led the Little Steps team and worked on Visitor’s Log. Start with Featured Projects to try the demos.',
   Skills:'Ralph works with React, TypeScript, PHP, Laravel, MySQL and browser media tools. See Tech Stack for more.',
   Experience:'Ralph worked at Astro Robotics as a Robot Operator and at Casa Hacienda de Tejeros as an IT intern.',
-  Contact:'Email hiimralphhh@gmail.com or use the contact form below.'
+  Contact:'Use the form in Let’s talk to reach Ralph, or connect with him on LinkedIn.'
 };
 let busy=false;
 async function ask(text) {
@@ -227,7 +227,7 @@ async function ask(text) {
     if(!result.reply)throw Error();
     answer.textContent=result.reply;
   } catch {
-    answer.textContent=Object.hasOwn(quickAnswers,text)?quickAnswers[text]:'Chat is unavailable. Try a suggested question or email hiimralphhh@gmail.com.';
+    answer.textContent=Object.hasOwn(quickAnswers,text)?quickAnswers[text]:'Chat is unavailable. Try a suggested question or use the contact form.';
   } finally {
     busy=false;
     controls.forEach(c=>c.disabled=false);
@@ -249,7 +249,6 @@ const fields=all('[required]',form);
 const errors=$('#errors');
 const statusLine=$('#form-status');
 const intro=statusLine.textContent;
-const destination='hiimralphhh@gmail.com';
 const send=$('#send');
 const labels={name:'Enter your name.',email:'Enter a valid email address.',message:'Write a message.'};
 form.noValidate=true;
@@ -292,43 +291,55 @@ async function copy(text,output,ok) {
     output.textContent='Select this text to copy it manually. '+text;
   }
 }
-$('#copy-email').onclick=()=>copy(destination,$('#copy-note'),'Email address copied.');
 $('#copy-message').onclick=()=>{
   const values=fields.map(field=>field.value.trim()).filter(Boolean);
-  if(values.length)copy(values.join('\n'),statusLine,'Message copied. Paste it into your email app to send.');
+  if(values.length)copy(values.join('\n'),statusLine,'Message copied. You can paste it into a LinkedIn message.');
   else {$('#message').focus();statusLine.textContent='Write a message to copy first.'}
 };
 form.onsubmit=async event=>{
   event.preventDefault();
   if(send.disabled||!validate()||form.elements._honey.value)return;
-  const data=new FormData(form);
+  const data=Object.fromEntries(new FormData(form));
   fields.forEach(f=>f.readOnly=true);
   send.disabled=true;
   form.setAttribute('aria-busy','true');
   statusLine.textContent='Sending your message…';
+  const revealStatus=()=>{
+    const rect=send.getBoundingClientRect();
+    if(rect.top>0&&rect.top<innerHeight&&statusLine.getBoundingClientRect().bottom>innerHeight){
+      statusLine.scrollIntoView({block:'nearest'});
+    }
+  };
+  revealStatus();
   const progress=setTimeout(()=>{
-    statusLine.textContent='Still waiting for FormSubmit. Your message is safe to copy while you wait.';
+    statusLine.textContent='Still waiting for FormSubmit. You can copy your message while you wait.';
+    revealStatus();
   },9000);
+  let problem='Delivery could not be confirmed.';
   try {
-    const res=await fetch('https://formsubmit.co/ajax/'+destination,{
-      method:'POST',headers:{Accept:'application/json'},
-      body:data,signal:AbortSignal.timeout(55000)
+    const res=await fetch(form.action,{
+      method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify(data),signal:AbortSignal.timeout(100000)
     });
-    const result=await res.json();
-    if(!res.ok||String(result.success)!=='true'||/activat|confirm your email/i.test(result.message||''))throw Error();
+    if(res.status===429)problem='Please wait a few minutes before trying again.';
+    if(res.status===400)problem='Check your details and use no more than three links.';
+    if(!res.ok||(await res.json()).success!==true)throw Error();
     form.reset();
     $('#char-count').textContent='0 / 1500';
     statusLine.textContent='Thanks, FormSubmit accepted your message for Ralph.';
   } catch {
-    statusLine.textContent='Delivery could not be confirmed. Your message is still here. ';
+    statusLine.textContent=problem+' Your message is still here. ';
     const fallback=document.createElement('a');
-    fallback.href='mailto:'+destination+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email'));
-    fallback.textContent='Send it by email instead';
+    fallback.href=$('#contact a[href*="linkedin.com"]').href;
+    fallback.target='_blank';
+    fallback.rel='noopener noreferrer';
+    fallback.textContent='Contact Ralph on LinkedIn';
     statusLine.append(fallback);
   } finally {
     clearTimeout(progress);
     fields.forEach(f=>f.readOnly=false);
     send.disabled=false;
     form.removeAttribute('aria-busy');
+    revealStatus();
   }
 };

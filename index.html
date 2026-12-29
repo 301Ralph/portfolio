@@ -13,6 +13,7 @@
   <link rel="preload" as="font" type="font/woff2" href="showcase/playfair.woff2" crossorigin>
   <link rel="stylesheet" href="showcase/font.css">
   <link rel="stylesheet" href="showcase/site.css">
+  <noscript><style>#contact-form{display:none}</style></noscript>
   <script defer src="showcase/site.js"></script>
 </head>
 <body>
@@ -138,7 +139,7 @@
       <div class="wrap split">
         <h2>About me</h2>
         <div>
-          <p class="lead">I’m Ralph, a web developer from Noveleta, Cavite. I like building software people can use in the middle of a busy day.</p>
+          <p class="lead">I’m Ralph, a web developer from Cavite. I like building software people can use in the middle of a busy day.</p>
           <p>At Casa Hacienda de Tejeros, I worked on the system that records walk-in visits. For De Chavez Waterhaus, I built tools for both sides of a delivery, from the customer placing an order to the staff dispatching it.</p>
           <p>Filepop grew out of a different question. Could everyday file tasks happen entirely in a browser? Building it took me from PHP and MySQL into React, TypeScript and media processing.</p>
           <a href="#contact" class="link">Get in touch <svg aria-hidden="true"><use href="#down"/></svg></a>
@@ -193,16 +194,13 @@
         <div>
           <h2>Let’s talk</h2>
           <p>Have a project in mind or a web development role to discuss? I’d love to hear from you.</p>
-          <div class="mail"><a href="mailto:hiimralphhh@gmail.com">hiimralphhh@gmail.com</a><button type="button" class="icon" id="copy-email" aria-label="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
-          <p id="copy-note" role="status"></p>
-          <a href="tel:+639941087550" class="phone">+63 994 108 7550</a>
           <div class="actions">
             <a class="link" target="_blank" rel="noopener" href="https://github.com/301Ralph">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
             <a class="link" target="_blank" rel="noopener" href="https://linkedin.com/in/escote-ralph-aian-b-156b76327">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-        <form id="contact-form" aria-label="Contact Ralph" action="https://formsubmit.co/hiimralphhh@gmail.com" method="post">
-          <input type="hidden" name="_subject" value="New inquiry from Ralph’s portfolio">
+        <noscript><p>Enable JavaScript to send a message or reach me on LinkedIn.</p></noscript>
+        <form id="contact-form" aria-label="Contact Ralph" action="/api/contact" method="post">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
           <div id="errors" tabindex="-1" hidden></div>
           <div class="pair">
@@ -215,7 +213,7 @@
             <button type="submit" class="btn fill" id="send"><svg aria-hidden="true"><use href="#mail"/></svg>Send message</button>
             <button type="button" id="copy-message" class="link">Copy message <svg aria-hidden="true"><use href="#copy"/></svg></button>
           </div>
-          <p id="form-status" role="status">FormSubmit emails your message to Ralph. You can also email him directly.</p>
+          <p id="form-status" role="status">FormSubmit sends your message to Ralph’s inbox.</p>
         </form>
       </div>
     </section>

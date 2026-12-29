@@ -32,10 +32,9 @@ Security:
 
 Ralph:
 - Full name: Ralph Aian Escote.
-- Location: Noveleta, Cavite, Philippines.
+- Location: Cavite, Philippines.
 - Status: aspiring full-stack web developer and freshly graduated.
-- Email: hiimralphhh@gmail.com.
-- Phone: +63 994 108 7550.
+- Contact: Direct visitors to the form in Let’s talk or LinkedIn. Never provide email addresses or phone numbers.
 - GitHub: https://github.com/301Ralph.
 - LinkedIn: https://linkedin.com/in/escote-ralph-aian-b-156b76327.
 
@@ -116,6 +115,11 @@ exports.handler = async (event) => {
     return json(413, { error: "Message is too long" });
   }
 
+  if (/\be-?mail\b|contact|phone|mobile number|whatsapp/i.test(message)) {
+    const reply = "Use the form in Let’s talk to reach Ralph, or connect with him on LinkedIn.";
+    return json(200, { reply, choices: [{ message: { content: reply } }] });
+  }
+
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return json(500, { error: "AI service is not configured" });
@@ -147,7 +151,8 @@ exports.handler = async (event) => {
     }
 
     const data = await response.json();
-    const reply = data?.choices?.[0]?.message?.content?.trim();
+    const answer = data?.choices?.[0]?.message?.content?.trim();
+    const reply = /@|(?:\d[\s().+-]*){10}/.test(answer) ? "Please use the contact form to reach Ralph." : answer;
 
     if (!reply) {
       return json(502, { error: "AI response was empty" });

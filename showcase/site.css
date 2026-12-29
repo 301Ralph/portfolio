@@ -28,7 +28,7 @@ h1 span,.credit,.link svg,.date{color:var(--gold)}
 .skip{position:fixed;left:12px;top:12px;z-index:20;padding:10px 20px;background:var(--gold);color:#101010;transform:translateY(-150%)}
 .skip:focus{transform:none;color:#101010}
 #navbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid #ffffff12}
-.bar,.actions,.tools,.btn,.link,.icon,nav,nav a,.brand,.role,.role span,.mail,.phone,.modal-head,footer,.choices a,.credit,.watch span{display:flex;align-items:center}
+.bar,.actions,.tools,.btn,.link,.icon,nav,nav a,.brand,.role,.role span,.modal-head,footer,.choices a,.credit,.watch span{display:flex;align-items:center}
 .bar,footer,.modal-head,.choices a,.credit{justify-content:space-between}
 .bar{height:var(--bar);position:relative}
 .brand{font-size:1.85rem;letter-spacing:-.042em;font-weight:650;min-height:44px}
@@ -128,17 +128,13 @@ video{width:100%;height:100%;object-fit:contain;display:block;background:#070707
 .skills dt{font-weight:550;color:#e8cb92}
 #contact h2{margin-bottom:1.3rem}
 #contact .wrap>div>p{max-width:34ch}
-.mail{margin-top:1.3rem;gap:.38rem}
-.mail a,.phone{font-size:1.05rem;color:var(--text);min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
-.mail button{color:var(--gold)}
-.mail a:hover,.phone:hover{color:var(--gold)}
 #contact .actions{margin-top:1rem;gap:1.4rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.3rem}
 input,textarea{display:block;width:100%;min-width:0;color:var(--text);background:#0c0c0c;border:1px solid #77736b;padding:.8rem 1rem;border-radius:10px;margin-top:.4rem;font-size:1rem}
 label{min-width:0;font-size:.96rem}
 textarea{resize:vertical}
 #char-count{display:block;text-align:right;font-size:.84rem;margin-top:.4rem;color:var(--muted)}
-#contact #form-status,#contact #copy-note{font-size:.91rem;color:#d0cac0}
+#contact #form-status{font-size:.91rem;color:#d0cac0}
 #form-status{margin-top:1rem}
 #form-status a,#errors a{text-decoration:underline;color:var(--gold)}
 #errors{margin-bottom:1rem;padding:.8rem 1rem;background:#281f19;border-radius:8px}
